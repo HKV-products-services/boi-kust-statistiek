@@ -70,9 +70,9 @@ pip install boi-kust-statistiek
 ## Gebruik
 
 1. Open de folder met de notebooks: `docs/examples/notebooks/`
-2. Geef aan waar de invoerdata staan en waar de resultaten heen moeten, met de omgevingsvariabelen
-   (`KUSTSTATISTIEK_DATA_PATH`, `KUSTSTATISTIEK_OUTPUT_PATH`, `KUSTSTATISTIEK_FIG_PATH`) of door
-   `input_path` / `output_path` aan te passen in de cel **Settings** bovenaan elk notebook. De invoerdata zijn de
+2. Geef aan waar de invoerdata staan en waar de resultaten heen moeten, door
+   `input_path` / `output_path` aan te passen in de cel **Settings** bovenaan elk notebook (of met de omgevingsvariabelen
+   (`KUSTSTATISTIEK_DATA_PATH`, `KUSTSTATISTIEK_OUTPUT_PATH`, `KUSTSTATISTIEK_FIG_PATH`)). De invoerdata zijn de
    map `data` uit het KNMI-archief `Update_statistiek_zeewaterstand_wind_06_archive_Feb2026`; ze staan niet
    in deze repository, maar kunnen opgevraagd worden bij Rijkswaterstaat, KNMI of HKV.
 3. Open het notebook in VS Code (of Jupyter) en kies de pixi-omgeving (`.pixi/envs/default`).
