@@ -13,19 +13,19 @@ website:
     left:
       - text: "Notebooks"
         menu:
-          - text: "1. Statistiek wind"
+          - text: "1. Wind statistics"
             href: examples/notebooks/1_statistics_wind.ipynb
-          - text: "2. Productie wind"
+          - text: "2. Wind tables"
             href: examples/notebooks/2_production_wind.ipynb
-          - text: "3. Statistiek waterstand"
+          - text: "3. Water level statistics"
             href: examples/notebooks/3_statistics_wl.ipynb
-          - text: "4. Statistiek waterstand overige locaties"
+          - text: "4. Water level statistics, other stations"
             href: examples/notebooks/4_statistics_wl_others.ipynb
-          - text: "5. Statistiek waterstand Texel Noordzee"
+          - text: "5. Water level statistics, Texel Noordzee"
             href: examples/notebooks/5_statistics_wl_texeln.ipynb
-          - text: "6. Productie waterstand"
+          - text: "6. Water level tables"
             href: examples/notebooks/6_production_wl.ipynb
-          - text: "7. Afhankelijkheid waterstand-wind"
+          - text: "7. Dependence water level and wind"
             href: examples/notebooks/7_dependence.ipynb
       - text: "Python API"
         file: reference/index.qmd
