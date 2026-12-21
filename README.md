@@ -1,9 +1,9 @@
-# Wind- en zeewaterstandstatistiek voor BOI
+# Wind and sea level statistics for BOI
 
-Python-versie van de KNMI-statistiek voor wind en zeewaterstand (de Valk & van den Brink, R-scripts versie
-februari 2026), gemaakt door HKV voor de code review PR5197.30. Elk R-script heeft een notebook in
-`docs/examples/notebooks` dat dezelfde stappen in dezelfde volgorde uitvoert. Vanaf `set.seed(...)` geeft een
-run van het notebook dezelfde resultaten als het R-script, inclusief de bootstrap-samples.
+Python version of the KNMI statistics for wind and sea level by de Valk & van den Brink (KNMI), which were originally written in R scripts (version
+February 2026). The Python version was made by HKV as part of a review of the R-scripts (PR5197.30). Each R-Markdown script has a Python-Notebook in
+`docs/examples/notebooks` that performs the same steps in the same order. From `set.seed(...)` onwards, a
+run of the notebook gives the same results as the R script, including the bootstrap samples.
 
 | R-script (versie feb. 2026)            | Python-notebook                  | seed    |
 |------------------------------------------|----------------------------------|---------|
