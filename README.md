@@ -64,7 +64,7 @@ pip install boi-kust-statistiek
 
 1. Open the folder with the notebooks: `docs/examples/notebooks/`
 2. Specify where the input data are and where the results should go, by changing
-   `input_path` / `output_path` in the **Settings** cell at the top of each notebook (or with the environment variables `KUSTSTATISTIEK_DATA_PATH`, `KUSTSTATISTIEK_OUTPUT_PATH`, `KUSTSTATISTIEK_FIG_PATH`). The input data are the `data` folder from the KNMI archive `Update_statistiek_zeewaterstand_wind_06_archive_Feb2026`; they are not in this repository, but can be requested from [IPLO](https://iplo.nl/stel-vraag/). The default folder is `docs/examples/notebooks/`, so ideally place the `Update_statistiek_zeewaterstand_wind_06_archive_Feb2026/data` folder there. 
+   `input_path` / `output_path` in the **Settings** cell at the top of each notebook (or with the environment variables `KUSTSTATISTIEK_DATA_PATH`, `KUSTSTATISTIEK_OUTPUT_PATH`, `KUSTSTATISTIEK_FIG_PATH`). The input data are the `data` folder from the KNMI archive `Update_statistiek_zeewaterstand_wind_06_archive_Feb2026`; they are not in this repository, but can be requested from [IPLO](https://iplo.nl/stel-vraag/). The default folder is `docs/examples/notebooks/`, so ideally place the `Update_statistiek_zeewaterstand_wind_06_archive_Feb2026/data` folder there.
 3. Open the notebook in VS Code (or Jupyter) and select the pixi environment (`.pixi/envs/default`).
    Where needed, check `stations` and `nb` (number of bootstrap samples) in the **Settings** cell.
 4. Run all cells (*Run All*). Each step corresponds to an R chunk; the name of the chunk is in the heading.
