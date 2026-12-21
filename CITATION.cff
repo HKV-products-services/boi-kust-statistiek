@@ -11,16 +11,13 @@ authors:
     city: Lelystad
     country: NL
     website: "https://www.hkv.nl"
-  - family-names: Kindermann
-    given-names: P.
-    affiliation: "HKV Lijn in Water"
 abstract: >-
   Python version of the KNMI R scripts (version February 2026) for wind and
   sea water level statistics for the BOI, made by HKV commissioned by
   Rijkswaterstaat. Reproduces the R results exactly, including bootstrap samples.
 repository-code: "https://github.com/HKV-products-services/boi-kust-statistiek"
 license: GPL-3.0-or-later
-version: "1.0.0"
+version: "0.1.0"
 date-released: "2026-12-21"
 keywords:
   - BOI
