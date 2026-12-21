@@ -28,25 +28,14 @@ run of the notebook gives the same results as the R script, including the bootst
 
 The environment is managed with [Pixi](https://pixi.prefix.dev/latest/). Pixi is a package and environment manager. With pixi, anyone can install exactly the same, locked project environment with a single command, including the correct Python version, without manual steps with conda, venv or pip.
 
-<details>
-<summary>Windows</summary>
-
 1. Install pixi once, in PowerShell:
 ```powershell
 iwr -useb https://pixi.sh/install.ps1 | iex
 ```
 Close PowerShell and open it again.
-</details>
-
-<details>
-<summary>Linux/Mac</summary>
-
 ```bash
 curl -fsSL https://pixi.sh/install.sh | bash
 ```
-
-</details>
-
 2. Clone the repository into a working folder of your choice, e.g.:
 ```bash
 cd C:\Users\<username>\GitHub
