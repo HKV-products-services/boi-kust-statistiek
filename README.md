@@ -153,8 +153,8 @@ Required: numpy, pandas, scipy, pyreadr, netCDF4, scikit-misc, tqdm, matplotlib 
 
 ## References
 
-- For details of the underlying methods and data, we refer to the KNMI-report (in Dutch) `[Een nieuwe statistische analyse van extreme zeewaterstand en wind op zee op basis van meetgegevens en modeldata](https://www.knmi.nl/research/publications/een-nieuwe-statistische-analyse-van-extreme-zeewaterstand-en-wind-op-zee-op-basis-van-meetgegevens-en-modeldata)'
-- For details of the translation of the methods into code in Python and R and details of the code review, we refer to the HKV-report (in Dutch) `[Bevindingen code review : Controle van de nieuwe wind- en zeewaterstandstatistiek](https://open.rijkswaterstaat.nl/@301554/bevindingen-code-review-controle-nieuwe/)` 
+- For details of the underlying methods and data, we refer to the KNMI-report (in Dutch) [Een nieuwe statistische analyse van extreme zeewaterstand en wind op zee op basis van meetgegevens en modeldata](https://www.knmi.nl/research/publications/een-nieuwe-statistische-analyse-van-extreme-zeewaterstand-en-wind-op-zee-op-basis-van-meetgegevens-en-modeldata)
+- For details of the translation of the methods into code in Python and R and details of the code review, we refer to the HKV-report (in Dutch) [Bevindingen code review : Controle van de nieuwe wind- en zeewaterstandstatistiek](https://open.rijkswaterstaat.nl/@301554/bevindingen-code-review-controle-nieuwe/) 
   
 ## Addendum of Code review report
 
