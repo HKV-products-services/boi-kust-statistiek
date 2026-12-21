@@ -273,12 +273,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> station <span class="kw">in</span> stations:</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        f <span class="op">=</span> paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_multi_meas3.pkl"</span>)</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> f.exists():</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                <span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>f<span class="sc">.</span>name<span class="sc">}</span><span class="ss"> not found, skipped (first run notebook 3 or 4)"</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>            )</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        weibull_refit_wl(station, load_pkl(f), FREQ, pbins, ptab, dirbins, paths, SLR)</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: water level tables </span><span class="sc">{</span>dirbins<span class="sc">}</span><span class="ss"> degrees done"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>f<span class="sc">.</span>name<span class="sc">}</span><span class="ss"> not found, skipped (first run notebook 3 or 4)"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        weibull_refit_wl(station, load_pkl(f), FREQ, pbins, ptab, dirbins, paths, SLR)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: water level tables </span><span class="sc">{</span>dirbins<span class="sc">}</span><span class="ss"> degrees done"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 

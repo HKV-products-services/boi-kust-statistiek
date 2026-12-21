@@ -329,50 +329,48 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="s-values-and-correlation-coefficients-r-chunk-svalues">s-values and correlation coefficients (R chunk <code>svalues</code>)</h2>
 <p>First for sectors of 22.5 degrees, then for sectors of 30 degrees.</p>
 <div id="10" class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>outchar <span class="op">=</span> r_as_character(r_signif(p, <span class="dv">2</span>)).replace(</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"."</span>, <span class="st">"p"</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># "0p012" in the file names</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tag, lb, ub, cats <span class="kw">in</span> [</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"22hdeg"</span>, bins.lbin0, bins.ubin0, bins.cats0),</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"30deg"</span>, pbins.lbin30, pbins.ubin30, pbins.cats30),</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>]:</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    TT <span class="op">=</span> np.<span class="bu">round</span>(</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        np.array([estimates(<span class="op">*</span>data[s], lb, ub, p) <span class="cf">for</span> s <span class="kw">in</span> stationref]), <span class="dv">1</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    )  <span class="co"># s-values</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    UU <span class="op">=</span> np.<span class="bu">round</span>(</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        np.array([estimaterho(<span class="op">*</span>data[s], lb, ub, p) <span class="cf">for</span> s <span class="kw">in</span> stationref]), <span class="dv">2</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    )  <span class="co"># correlation coefficients</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    colnames <span class="op">=</span> [<span class="st">"stationsys5"</span>] <span class="op">+</span> [</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"X"</span> <span class="op">+</span> r_as_character(c) <span class="cf">for</span> c <span class="kw">in</span> cats</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    ]  <span class="co"># column names as R's data.frame()</span></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    directions <span class="op">=</span> [r_as_character(c) <span class="cf">for</span> c <span class="kw">in</span> cats]</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    save_pkl(</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        paths.out(<span class="ss">f"svalues_2035_</span><span class="sc">{</span>tag<span class="sc">}</span><span class="ss">.pkl"</span>),</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        TT<span class="op">=</span>TT,</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        station<span class="op">=</span><span class="bu">list</span>(stations),</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>        direction<span class="op">=</span>directions,</span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>        p<span class="op">=</span>p,</span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    save_pkl(</span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>        paths.out(<span class="ss">f"corrcoefs_2035_</span><span class="sc">{</span>tag<span class="sc">}</span><span class="ss">.pkl"</span>),</span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        UU<span class="op">=</span>UU,</span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>        station<span class="op">=</span><span class="bu">list</span>(stations),</span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>        direction<span class="op">=</span>directions,</span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>        p<span class="op">=</span>p,</span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>    write_r_csv(</span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>        paths.out(<span class="ss">f"svalues_2035_</span><span class="sc">{</span>tag<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>outchar<span class="sc">}</span><span class="ss">_versionFeb2026.csv"</span>),</span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>        [<span class="bu">list</span>(stations)] <span class="op">+</span> [TT[:, j] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(TT.shape[<span class="dv">1</span>])],</span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>        colnames,</span>
-<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>        row_names<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    write_r_csv(</span>
-<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>        paths.out(<span class="ss">f"corrcoefs_2035_</span><span class="sc">{</span>tag<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>outchar<span class="sc">}</span><span class="ss">_versionFeb2026.csv"</span>),</span>
-<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>        [<span class="bu">list</span>(stations)] <span class="op">+</span> [UU[:, j] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(UU.shape[<span class="dv">1</span>])],</span>
-<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>        colnames,</span>
-<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>        row_names<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"dependence </span><span class="sc">{</span>tag<span class="sc">}</span><span class="ss"> done"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>outchar <span class="op">=</span> r_as_character(r_signif(p, <span class="dv">2</span>)).replace(<span class="st">"."</span>, <span class="st">"p"</span>)  <span class="co"># "0p012" in the file names</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tag, lb, ub, cats <span class="kw">in</span> [</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"22hdeg"</span>, bins.lbin0, bins.ubin0, bins.cats0),</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"30deg"</span>, pbins.lbin30, pbins.ubin30, pbins.cats30),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>]:</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    TT <span class="op">=</span> np.<span class="bu">round</span>(</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        np.array([estimates(<span class="op">*</span>data[s], lb, ub, p) <span class="cf">for</span> s <span class="kw">in</span> stationref]), <span class="dv">1</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    )  <span class="co"># s-values</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    UU <span class="op">=</span> np.<span class="bu">round</span>(</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>        np.array([estimaterho(<span class="op">*</span>data[s], lb, ub, p) <span class="cf">for</span> s <span class="kw">in</span> stationref]), <span class="dv">2</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    )  <span class="co"># correlation coefficients</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    colnames <span class="op">=</span> [<span class="st">"stationsys5"</span>] <span class="op">+</span> [</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"X"</span> <span class="op">+</span> r_as_character(c) <span class="cf">for</span> c <span class="kw">in</span> cats</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    ]  <span class="co"># column names as R's data.frame()</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    directions <span class="op">=</span> [r_as_character(c) <span class="cf">for</span> c <span class="kw">in</span> cats]</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    save_pkl(</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>        paths.out(<span class="ss">f"svalues_2035_</span><span class="sc">{</span>tag<span class="sc">}</span><span class="ss">.pkl"</span>),</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        TT<span class="op">=</span>TT,</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        station<span class="op">=</span><span class="bu">list</span>(stations),</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        direction<span class="op">=</span>directions,</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        p<span class="op">=</span>p,</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    save_pkl(</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>        paths.out(<span class="ss">f"corrcoefs_2035_</span><span class="sc">{</span>tag<span class="sc">}</span><span class="ss">.pkl"</span>),</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>        UU<span class="op">=</span>UU,</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>        station<span class="op">=</span><span class="bu">list</span>(stations),</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        direction<span class="op">=</span>directions,</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>        p<span class="op">=</span>p,</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    write_r_csv(</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>        paths.out(<span class="ss">f"svalues_2035_</span><span class="sc">{</span>tag<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>outchar<span class="sc">}</span><span class="ss">_versionFeb2026.csv"</span>),</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>        [<span class="bu">list</span>(stations)] <span class="op">+</span> [TT[:, j] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(TT.shape[<span class="dv">1</span>])],</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>        colnames,</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>        row_names<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>    write_r_csv(</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>        paths.out(<span class="ss">f"corrcoefs_2035_</span><span class="sc">{</span>tag<span class="sc">}</span><span class="ss">_</span><span class="sc">{</span>outchar<span class="sc">}</span><span class="ss">_versionFeb2026.csv"</span>),</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>        [<span class="bu">list</span>(stations)] <span class="op">+</span> [UU[:, j] <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(UU.shape[<span class="dv">1</span>])],</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>        colnames,</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>        row_names<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"dependence </span><span class="sc">{</span>tag<span class="sc">}</span><span class="ss"> done"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 

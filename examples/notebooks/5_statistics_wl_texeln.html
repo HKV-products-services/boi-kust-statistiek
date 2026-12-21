@@ -259,15 +259,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek.rutils <span class="im">import</span> save_pkl, r_apply_sd, r_sd, write_r_csv</span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>MODELSTD <span class="op">=</span> <span class="fl">0.1</span>  <span class="co"># model error in the SEAS5 shape parameter</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>THETA0SD <span class="op">=</span> <span class="fl">0.027</span>  <span class="co"># estimation error in the SEAS5 shape parameter, taken from nearby Den Helder</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>SLR <span class="op">=</span> <span class="fl">0.003</span> <span class="op">*</span> (<span class="dv">2035</span> <span class="op">-</span> <span class="dv">2017</span>)  <span class="co"># sea level rise up to 2035 [m]</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>SCALE_CORRECTION <span class="op">=</span> <span class="fl">1.15</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>paths <span class="op">=</span> Paths(input_path<span class="op">=</span>input_path, output_path<span class="op">=</span>output_path)</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>WL <span class="op">=</span> wl_settings(nb<span class="op">=</span>nb)  <span class="co"># constants of the R script</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>station <span class="op">=</span> <span class="st">"texeln"</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> WL.kthresh <span class="op">-</span> <span class="dv">1</span>  <span class="co"># index of the threshold used (R: kthresh; Python counts from 0)</span></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>md <span class="op">=</span> WL.metadata(station)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>THETA0SD <span class="op">=</span> (</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.027</span>  <span class="co"># estimation error in the SEAS5 shape parameter, taken from nearby Den Helder</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>SLR <span class="op">=</span> <span class="fl">0.003</span> <span class="op">*</span> (<span class="dv">2035</span> <span class="op">-</span> <span class="dv">2017</span>)  <span class="co"># sea level rise up to 2035 [m]</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>SCALE_CORRECTION <span class="op">=</span> <span class="fl">1.15</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>paths <span class="op">=</span> Paths(input_path<span class="op">=</span>input_path, output_path<span class="op">=</span>output_path)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>WL <span class="op">=</span> wl_settings(nb<span class="op">=</span>nb)  <span class="co"># constants of the R script</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>station <span class="op">=</span> <span class="st">"texeln"</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> WL.kthresh <span class="op">-</span> <span class="dv">1</span>  <span class="co"># index of the threshold used (R: kthresh; Python counts from 0)</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>md <span class="op">=</span> WL.metadata(station)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="step-1-seas5-dcsm5-data-at-p315-r-chunk-eiseas5" class="level2">
@@ -305,15 +307,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Fit the GW tail to the SEAS5-DCSM5 data and draw <code>nb</code> values of the shape parameter (normal distribution with standard deviation <code>THETA0SD</code>) for the bootstrap.</p>
 <p>Output: <code>texeln_stats_omni_boot.pkl</code></p>
 <div id="10" class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>l0 <span class="op">=</span> np.ceil(N <span class="op">*</span> WL.pthreshold).astype(np.int64)  <span class="co"># number of values above each threshold</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="op">-</span>np.sort(<span class="op">-</span>wl)  <span class="co"># sorted from high to low</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>esGW <span class="op">=</span> FitGW_iHilli(</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    X[: <span class="bu">int</span>(l0.<span class="bu">max</span>()) <span class="op">+</span> <span class="dv">20</span>], p<span class="op">=</span>WL.p, N<span class="op">=</span>N, r11<span class="op">=</span><span class="dv">1</span>, l0<span class="op">=</span>l0, sigma<span class="op">=</span>np.inf, metadata<span class="op">=</span>md</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>esGW[<span class="st">"freq"</span>] <span class="op">=</span> WL.freq</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>esGW[<span class="st">"EI"</span>] <span class="op">=</span> WL.EIvalue</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>theta0bs <span class="op">=</span> streams[<span class="st">"shape"</span>].rnorm(nb) <span class="op">*</span> THETA0SD <span class="op">+</span> esGW[<span class="st">"tailindex"</span>][k]</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>save_pkl(paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_omni_boot.pkl"</span>), esGW<span class="op">=</span>esGW, theta0bs<span class="op">=</span>theta0bs)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>l0 <span class="op">=</span> np.ceil(N <span class="op">*</span> WL.pthreshold).astype(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    np.int64</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># number of values above each threshold</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="op">-</span>np.sort(<span class="op">-</span>wl)  <span class="co"># sorted from high to low</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>esGW <span class="op">=</span> FitGW_iHilli(</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    X[: <span class="bu">int</span>(l0.<span class="bu">max</span>()) <span class="op">+</span> <span class="dv">20</span>], p<span class="op">=</span>WL.p, N<span class="op">=</span>N, r11<span class="op">=</span><span class="dv">1</span>, l0<span class="op">=</span>l0, sigma<span class="op">=</span>np.inf, metadata<span class="op">=</span>md</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>esGW[<span class="st">"freq"</span>] <span class="op">=</span> WL.freq</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>esGW[<span class="st">"EI"</span>] <span class="op">=</span> WL.EIvalue</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>theta0bs <span class="op">=</span> streams[<span class="st">"shape"</span>].rnorm(nb) <span class="op">*</span> THETA0SD <span class="op">+</span> esGW[<span class="st">"tailindex"</span>][k]</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>save_pkl(paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_omni_boot.pkl"</span>), esGW<span class="op">=</span>esGW, theta0bs<span class="op">=</span>theta0bs)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="step-4-gw-tail-from-the-measurements-r-chunk-omni-estimates-meas" class="level2">
@@ -396,31 +400,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># resampled years, one column per sample</span></span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>qmbs <span class="op">=</span> np.full((<span class="bu">len</span>(WL.freq), nb), np.nan)</span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ib <span class="kw">in</span> <span class="bu">range</span>(nb):</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    wlmbs <span class="op">=</span> wlm[</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        collect(yr, yrmbs[:, ib]) <span class="op">-</span> <span class="dv">1</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    ]  <span class="co"># the high waters of the resampled years</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    theta00bs <span class="op">=</span> theta0bs[ib] <span class="op">+</span> MODELSTD <span class="op">*</span> rng.rnorm(<span class="dv">1</span>)[<span class="dv">0</span>]</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    Xb <span class="op">=</span> <span class="op">-</span>np.sort(<span class="op">-</span>wlmbs)</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    es <span class="op">=</span> FitGW_iHilli(</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        Xb[: <span class="bu">int</span>(l0m.<span class="bu">max</span>()) <span class="op">+</span> <span class="dv">20</span>],</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        WL.p,</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        N<span class="op">=</span>Nm,</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>        r11<span class="op">=</span><span class="dv">1</span>,</span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>        fixedpar<span class="op">=</span>{<span class="st">"theta0"</span>: theta00bs, <span class="st">"theta0Std"</span>: <span class="fl">0.0</span>},</span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>        l0<span class="op">=</span>l0m,</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>        sigma<span class="op">=</span>np.inf,</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>        metadata<span class="op">=</span>md,</span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    qmbs[:, ib] <span class="op">=</span> corrected_q(es, WL.freq <span class="op">/</span> WL.factor)[<span class="st">"quantile"</span>]</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>qmsd <span class="op">=</span> r_apply_sd(qmbs, <span class="dv">1</span>)  <span class="co"># standard deviation per return period</span></span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>save_pkl(</span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_omni_meas2.pkl"</span>),</span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    mum<span class="op">=</span>mum,</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    mum0<span class="op">=</span>mum0,</span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    freq<span class="op">=</span>WL.freq,</span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    qmum<span class="op">=</span>qmum,</span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>    qmsd<span class="op">=</span>qmsd,</span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    wlmbs <span class="op">=</span> wlm[collect(yr, yrmbs[:, ib]) <span class="op">-</span> <span class="dv">1</span>]  <span class="co"># the high waters of the resampled years</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    theta00bs <span class="op">=</span> theta0bs[ib] <span class="op">+</span> MODELSTD <span class="op">*</span> rng.rnorm(<span class="dv">1</span>)[<span class="dv">0</span>]</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    Xb <span class="op">=</span> <span class="op">-</span>np.sort(<span class="op">-</span>wlmbs)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    es <span class="op">=</span> FitGW_iHilli(</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>        Xb[: <span class="bu">int</span>(l0m.<span class="bu">max</span>()) <span class="op">+</span> <span class="dv">20</span>],</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>        WL.p,</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        N<span class="op">=</span>Nm,</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        r11<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        fixedpar<span class="op">=</span>{<span class="st">"theta0"</span>: theta00bs, <span class="st">"theta0Std"</span>: <span class="fl">0.0</span>},</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>        l0<span class="op">=</span>l0m,</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>        sigma<span class="op">=</span>np.inf,</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>        metadata<span class="op">=</span>md,</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    qmbs[:, ib] <span class="op">=</span> corrected_q(es, WL.freq <span class="op">/</span> WL.factor)[<span class="st">"quantile"</span>]</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>qmsd <span class="op">=</span> r_apply_sd(qmbs, <span class="dv">1</span>)  <span class="co"># standard deviation per return period</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>save_pkl(</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_omni_meas2.pkl"</span>),</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    mum<span class="op">=</span>mum,</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    mum0<span class="op">=</span>mum0,</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    freq<span class="op">=</span>WL.freq,</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    qmum<span class="op">=</span>qmum,</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    qmsd<span class="op">=</span>qmsd,</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="step-6-weibull-refit-and-tables-r-chunk-wblfit" class="level2">
