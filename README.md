@@ -37,6 +37,7 @@ iwr -useb https://pixi.sh/install.ps1 | iex
 curl -fsSL https://pixi.sh/install.sh | bash
 ```
 (Linux)
+
 Close PowerShell and open it again.
 
 2. Clone the repository into a working folder of your choice, e.g.:
