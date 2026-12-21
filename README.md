@@ -64,10 +64,7 @@ pip install boi-kust-statistiek
 
 1. Open the folder with the notebooks: `docs/examples/notebooks/`
 2. Specify where the input data are and where the results should go, by changing
-   `input_path` / `output_path` in the **Settings** cell at the top of each notebook (or with the environment variables
-   `KUSTSTATISTIEK_DATA_PATH`, `KUSTSTATISTIEK_OUTPUT_PATH`, `KUSTSTATISTIEK_FIG_PATH`). The input data are the
-   `data` folder from the KNMI archive `Update_statistiek_zeewaterstand_wind_06_archive_Feb2026`; they are not
-   in this repository, but can be requested from [IPLO](https://iplo.nl/stel-vraag/).
+   `input_path` / `output_path` in the **Settings** cell at the top of each notebook (or with the environment variables `KUSTSTATISTIEK_DATA_PATH`, `KUSTSTATISTIEK_OUTPUT_PATH`, `KUSTSTATISTIEK_FIG_PATH`). The input data are the `data` folder from the KNMI archive `Update_statistiek_zeewaterstand_wind_06_archive_Feb2026`; they are not in this repository, but can be requested from [IPLO](https://iplo.nl/stel-vraag/). The default folder is `docs/examples/notebooks/`, so ideally place the `Update_statistiek_zeewaterstand_wind_06_archive_Feb2026/data` folder there. 
 3. Open the notebook in VS Code (or Jupyter) and select the pixi environment (`.pixi/envs/default`).
    Where needed, check `stations` and `nb` (number of bootstrap samples) in the **Settings** cell.
 4. Run all cells (*Run All*). Each step corresponds to an R chunk; the name of the chunk is in the heading.
@@ -125,6 +122,7 @@ concat_multi("collocated", stations=["vlissing"], out_path="data")
 - The ports have been compared with the R scripts on synthetic data (R 4.5.3): with `discard_first_month=False`
    the results are identical, except for 1 ulp in `mstress`/`mwind` in a few cases where R's `sqrt` on Windows
    does not round correctly.
+-  *Texel Noordzee* (`SEAS5_hwloc_230.RData`) was not made with `readmixed.R` and the original R-script is missing, so this file cannot be reconstructed. However, `read_mixed` is able to process extra stations (`stations`, `lat`, `lon`) if the variable name is known in the DCSM-5 files.
 
 ## Package `kuststatistiek`
 
@@ -148,30 +146,6 @@ Required: numpy, pandas, scipy, pyreadr, netCDF4, scikit-misc, tqdm, matplotlib 
 
 - For details of the underlying methods and data, we refer to the KNMI-report (in Dutch) [Een nieuwe statistische analyse van extreme zeewaterstand en wind op zee op basis van meetgegevens en modeldata](https://www.knmi.nl/research/publications/een-nieuwe-statistische-analyse-van-extreme-zeewaterstand-en-wind-op-zee-op-basis-van-meetgegevens-en-modeldata)
 - For details of the translation of the methods into code in Python and R and details of the code review, we refer to the HKV-report (in Dutch) [Bevindingen code review : Controle van de nieuwe wind- en zeewaterstandstatistiek](https://open.rijkswaterstaat.nl/@301554/bevindingen-code-review-controle-nieuwe/)
-
-## Addendum of Code review report
-
-Corrections with respect to the [findings of the code review](https://open.rijkswaterstaat.nl/@301554/bevindingen-code-review-controle-nieuwe/), as reported in April, 2026
-
-:
-
-- **Preprocessing of the SEAS5/DCSM5 model data**
-  - *Eerste maand (inspeelperiode) van elke run.* In `selection_stress_wind_tide.txt` hebben 6 runs (ensemble 00
-  van 198101 t/m 198106) `tstart = 1`, waardoor hun eerste maand in `<station>_multi_int` terechtkomt; daarnaast
-  beginnen 500 februari-runs in schrikkeljaren op 29 februari. `read_mixed` gooit daarom alles weg vóór de eerste
-  dag van de maand na de start van de run (naast `tstart`/`tend`). De geleverde `*_multi_int.RData` bevatten deze
-  data nog; dit is pas opgelost als de bestanden opnieuw worden aangemaakt. (standaard aan; `discard_first_month=False` geeft het gedrag
-   van de R-scripts)
-   - *`concat_wind` kan de SEAS5-netCDF-bestanden lezen.* `concat_wind.R` laadt halfjaarbestanden die KNMI uit de
-  SEAS5-bestanden heeft gemaakt (niet geleverd) en geeft een error op de `.nc`-bestanden zelf. `concat_wind` leest
-  de `.nc`-bestanden (`seasonal_system5.<datum>.<ensemble>.nc`, eventueel in submappen met `recursive=True`)
-  direct: wind en windschuifspanning van het dichtstbijzijnde roosterpunt, maanden 2 t/m 7 van elke run (dezelfde
-  periode als de waterstanden). Halfjaarbestanden (`.RData`) worden zoals in R gebruikt; dan is station j kolom j,
-  en gebruikt `concat_wind.R` uit het archief de stationslijst met `harlinge`, terwijl de geleverde data
-  `westters_wind.RData` bevat. Bij de `.nc`-bestanden kan elke stationslijst (bijv. `WIND_STATIONS`).
-   - *Texel Noordzee* (`SEAS5_hwloc_230.RData`) is niet met `readmixed.R` gemaakt en het script ontbreekt; dit kan
-  niet worden gereconstrueerd. `read_mixed` kan wel extra stations verwerken (`stations`, `lat`, `lon`) als de
-  variabelenaam in de DCSM-5-bestanden bekend is.
 
 ## Contact
 
