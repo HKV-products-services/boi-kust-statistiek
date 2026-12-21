@@ -1,18 +1,43 @@
-# YAML 1.2
----
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite it as below. The package is a Python
+  port made by HKV, commissioned by Rijkswaterstaat. The underlying statistical
+  methods, input data and results are by KNMI and should be cited as
+  KNMI (2026); see the references below.
+title: "kuststatistiek: Python port of the KNMI wind and sea water level statistics for BOI"
+type: software
 authors:
-  -
-    affiliation: "HKV lijn in water"
-    family-names: Kindermann
+  - name: "HKV Lijn in Water"
+    city: Lelystad
+    country: NL
+    website: "https://www.hkv.nl"
+  - family-names: Kindermann
     given-names: P.
-
-cff-version: "1.2.0"
-version: "0.1.0"
+    affiliation: "HKV Lijn in Water"
+abstract: >-
+  Python version of the KNMI R scripts (version February 2026) for wind and
+  sea water level statistics for the BOI, made by HKV commissioned by
+  Rijkswaterstaat. Reproduces the R results exactly, including bootstrap samples.
+repository-code: "https://github.com/HKV-products-services/boi-kust-statistiek"
+license: GPL-3.0-or-later          
+version: "1.0.0"      
+date-released: "2026-12-21"   
 keywords:
-  - Waterveiligheid
-  - Extreme value statistics
-  - Sea water level
-  - Wind
-license: "GPL-3.0-or-later"
-message: "If you use this software, please cite it using these metadata."
-title: kuststatistiek
+  - BOI
+  - extreme value statistics
+  - sea levels
+  - wind
+  - Rijkswaterstaat
+  - KNMI
+references:
+  - type: report
+    title: "Een nieuwe statistische analyse van extreme zeewaterstand en wind op zee op basis van meetgegevens en modeldata"  
+    authors:
+      - family-names: de Valk
+        given-names: C.
+      - family-names: van den Brink
+        given-names: H.
+    institution:
+      name: "KNMI"
+    year: 2026
+    url: "https://www.knmi.nl/research/publications/een-nieuwe-statistische-analyse-van-extreme-zeewaterstand-en-wind-op-zee-op-basis-van-meetgegevens-en-modeldata"   
