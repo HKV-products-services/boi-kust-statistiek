@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>4. Statistiek van de hoogwaterstand, overige stations – kuststatistiek</title>
+<title>4. Statistics of the high water level, other stations – kuststatistiek</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -183,12 +183,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instellingen" id="toc-instellingen" class="nav-link active" data-scroll-target="#instellingen">Instellingen</a></li>
-  <li><a href="#voorbereiding" id="toc-voorbereiding" class="nav-link" data-scroll-target="#voorbereiding">Voorbereiding</a></li>
-  <li><a href="#stap-1-gw-staarten-uit-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" id="toc-stap-1-gw-staarten-uit-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" class="nav-link" data-scroll-target="#stap-1-gw-staarten-uit-seas5-dcsm5-r-chunk-dir-es-seas5dcms5">Stap 1 – GW-staarten uit SEAS5-DCSM5 (R-chunk <code>dir-es-seas5dcms5</code>)</a></li>
-  <li><a href="#stap-2-combineren-met-de-referentiestations-r-chunk-combine" id="toc-stap-2-combineren-met-de-referentiestations-r-chunk-combine" class="nav-link" data-scroll-target="#stap-2-combineren-met-de-referentiestations-r-chunk-combine">Stap 2 – Combineren met de referentiestations (R-chunk <code>combine</code>)</a></li>
-  <li><a href="#stap-3-metingen-van-de-overige-stations-r-chunk-eimeas" id="toc-stap-3-metingen-van-de-overige-stations-r-chunk-eimeas" class="nav-link" data-scroll-target="#stap-3-metingen-van-de-overige-stations-r-chunk-eimeas">Stap 3 – Metingen van de overige stations (R-chunk <code>eimeas</code>)</a></li>
-  <li><a href="#figuur-controle" id="toc-figuur-controle" class="nav-link" data-scroll-target="#figuur-controle">Figuur (controle)</a></li>
+  <li><a href="#settings" id="toc-settings" class="nav-link active" data-scroll-target="#settings">Settings</a></li>
+  <li><a href="#preparation" id="toc-preparation" class="nav-link" data-scroll-target="#preparation">Preparation</a></li>
+  <li><a href="#step-1-gw-tails-from-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" id="toc-step-1-gw-tails-from-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" class="nav-link" data-scroll-target="#step-1-gw-tails-from-seas5-dcsm5-r-chunk-dir-es-seas5dcms5">Step 1 – GW tails from SEAS5-DCSM5 (R chunk <code>dir-es-seas5dcms5</code>)</a></li>
+  <li><a href="#step-2-combine-with-the-reference-stations-r-chunk-combine" id="toc-step-2-combine-with-the-reference-stations-r-chunk-combine" class="nav-link" data-scroll-target="#step-2-combine-with-the-reference-stations-r-chunk-combine">Step 2 – Combine with the reference stations (R chunk <code>combine</code>)</a></li>
+  <li><a href="#step-3-measurements-of-the-other-stations-r-chunk-eimeas" id="toc-step-3-measurements-of-the-other-stations-r-chunk-eimeas" class="nav-link" data-scroll-target="#step-3-measurements-of-the-other-stations-r-chunk-eimeas">Step 3 – Measurements of the other stations (R chunk <code>eimeas</code>)</a></li>
+  <li><a href="#figure-check" id="toc-figure-check" class="nav-link" data-scroll-target="#figure-check">Figure (check)</a></li>
   </ul>
 </nav>
     </div>
@@ -197,7 +197,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">4. Statistiek van de hoogwaterstand, overige stations</h1>
+<h1 class="title">4. Statistics of the high water level, other stations</h1>
 </div>
 
 
@@ -214,19 +214,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Python-versie van het R-script <strong><code>statistics-wl10others-impr.Rmd</code></strong> (KNMI, februari 2026).</p>
-<p>Voor OS11, Den Oever, West-Terschelling, Lauwersoog en Huibertgat zijn de metingen te kort of niet geschikt voor een eigen analyse. De herhalingstijdwaarden worden afgeleid uit SEAS5-DCSM5 en uit referentiestations:</p>
+<p>Python version of the R script <strong><code>statistics-wl10others-impr.Rmd</code></strong> (KNMI, February 2026).</p>
+<p>For OS11, Den Oever, West-Terschelling, Lauwersoog and Huibertgat, the measurements are too short or not suitable for an analysis of their own. The return values are derived from SEAS5-DCSM5 and from reference stations:</p>
 <ol type="1">
-<li>fit GW-staarten aan de SEAS5-DCSM5-data van het station zelf;</li>
-<li>corrigeer de omnidirectionele herhalingstijdwaarden met de verhouding metingen / SEAS5-DCSM5 van een <em>omni-referentiestation</em>, plus een vaste verschuiving; neem de richtingsafhankelijkheid over van een <em>richtingsreferentiestation</em>; neem de onzekerheid over uit de bootstrap van het omni-referentiestation.</li>
+<li>fit GW tails to the SEAS5-DCSM5 data of the station itself;</li>
+<li>correct the omnidirectional return values with the ratio measurements / SEAS5-DCSM5 of an <em>omni reference station</em>, plus a fixed shift; take the directional dependence from a <em>direction reference station</em>; take the uncertainty from the bootstrap of the omni reference station.</li>
 </ol>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>station</th>
-<th>omni-referentie</th>
-<th>richtingsreferentie</th>
-<th>verschuiving [m]</th>
+<th>omni reference</th>
+<th>direction reference</th>
+<th>shift [m]</th>
 </tr>
 </thead>
 <tbody>
@@ -234,55 +234,55 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>os11</td>
 <td>hoekvanh</td>
 <td>vlissing</td>
-<td>0,0</td>
+<td>0.0</td>
 </tr>
 <tr class="even">
 <td>denoever</td>
 <td>denhelde</td>
 <td>denhelde</td>
-<td>0,1</td>
+<td>0.1</td>
 </tr>
 <tr class="odd">
 <td>westters</td>
 <td>harlinge</td>
 <td>harlinge</td>
-<td>0,05</td>
+<td>0.05</td>
 </tr>
 <tr class="even">
 <td>lauwerso</td>
 <td>harlinge</td>
 <td>harlinge</td>
-<td>0,2</td>
+<td>0.2</td>
 </tr>
 <tr class="odd">
 <td>huibertg</td>
 <td>harlinge</td>
 <td>harlinge</td>
-<td>0,0</td>
+<td>0.0</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Gebruik:</strong> voer eerst <code>3_statistics_wl.ipynb</code> uit (dat maakt de resultaten van de referentiestations), controleer de instellingen hieronder en voer daarna alle cellen uit.</p>
-<p>Toevalsgetallen (<code>set.seed(180225)</code>) worden alleen in de laatste stap gebruikt, voor de metingen, die R alleen voor figuren gebruikt. Elk station krijgt daarbij precies de toevalsgetallen van de R-run, ook als je maar één station of de stations in een andere volgorde doorrekent.</p>
-<p>Volgend notebook: <code>5_statistics_wl_texeln.ipynb</code>.</p>
-<section id="instellingen" class="level2">
-<h2 class="anchored" data-anchor-id="instellingen">Instellingen</h2>
-<p>In <code>stations</code> mag je elke selectie van stations zetten, in elke volgorde. <code>r_stations</code> is de stationslijst van de R-run: daaruit volgen de toevalsgetallen, dus die pas je normaal niet aan. De standaardwaarden van de mappen en van <code>r_stations</code> staan in <code>kuststatistiek/settings.py</code>.</p>
+<p><strong>Usage:</strong> first run <code>3_statistics_wl.ipynb</code> (it makes the results of the reference stations), check the settings below and then run all cells.</p>
+<p>Random numbers (<code>set.seed(180225)</code>) are only used in the last step, for the measurements, which R only uses for figures. Each station gets exactly the random numbers of the R run, also if you run only one station or the stations in a different order.</p>
+<p>Next notebook: <code>5_statistics_wl_texeln.ipynb</code>.</p>
+<section id="settings" class="level2">
+<h2 class="anchored" data-anchor-id="settings">Settings</h2>
+<p><code>stations</code> can be any selection of stations, in any order. <code>r_stations</code> is the station list of the R run: it determines the random numbers, so normally you do not change it. The default values of the folders and of <code>r_stations</code> are in <code>kuststatistiek/settings.py</code>.</p>
 <div id="2" class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek <span class="im">import</span> settings</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>input_path <span class="op">=</span> settings.DATA_PATH  <span class="co"># map met de aangeleverde invoerdata</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>input_path <span class="op">=</span> settings.DATA_PATH  <span class="co"># folder with the supplied input data</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>output_path <span class="op">=</span> (</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    settings.OUTPUT_PATH</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># map voor de resultaten (hier worden ook de resultaten van notebook 3 gelezen)</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>r_stations <span class="op">=</span> settings.OTHER_STATIONS  <span class="co"># stationslijst van de R-run, in de volgorde van R</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># folder for the results (the results of notebook 3 are also read from here)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>r_stations <span class="op">=</span> settings.OTHER_STATIONS  <span class="co"># station list of the R run, in the R order</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># stations die je wilt doorrekenen (bijvoorbeeld alleen ["os11"])</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># stations to run (for example only ["os11"])</span></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>stations <span class="op">=</span> [<span class="st">"os11"</span>, <span class="st">"denoever"</span>, <span class="st">"westters"</span>, <span class="st">"lauwerso"</span>, <span class="st">"huibertg"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="voorbereiding" class="level2">
-<h2 class="anchored" data-anchor-id="voorbereiding">Voorbereiding</h2>
+<section id="preparation" class="level2">
+<h2 class="anchored" data-anchor-id="preparation">Preparation</h2>
 <div id="4" class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek.settings <span class="im">import</span> (</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    Paths,</span>
@@ -304,21 +304,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> station <span class="kw">not</span> <span class="kw">in</span> r_stations:</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"station </span><span class="sc">{</span>station<span class="sc">}</span><span class="ss"> staat niet in r_stations"</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"station </span><span class="sc">{</span>station<span class="sc">}</span><span class="ss"> is not in r_stations"</span>)</span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>paths <span class="op">=</span> Paths(input_path<span class="op">=</span>input_path, output_path<span class="op">=</span>output_path)</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>WL <span class="op">=</span> wl_settings()  <span class="co"># constanten van het R-script</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> Bins()  <span class="co"># richtingssectoren</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>WL <span class="op">=</span> wl_settings()  <span class="co"># constants of the R script</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> Bins()  <span class="co"># direction sectors</span></span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co"># referentiestations en verschuiving per station (tabel hierboven)</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co"># reference stations and shift per station (table above)</span></span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>omniref <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(OTHER_STATIONS, OTHER_OMNIREF))</span>
 <span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>dirref <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(OTHER_STATIONS, OTHER_DIRREF))</span>
 <span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>shift <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(OTHER_STATIONS, OTHER_SHIFTS))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-1-gw-staarten-uit-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" class="level2">
-<h2 class="anchored" data-anchor-id="stap-1-gw-staarten-uit-seas5-dcsm5-r-chunk-dir-es-seas5dcms5">Stap 1 – GW-staarten uit SEAS5-DCSM5 (R-chunk <code>dir-es-seas5dcms5</code>)</h2>
-<p>Uitvoer: <code>&lt;station&gt;_stats_multi.pkl</code></p>
+<section id="step-1-gw-tails-from-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-gw-tails-from-seas5-dcsm5-r-chunk-dir-es-seas5dcms5">Step 1 – GW tails from SEAS5-DCSM5 (R chunk <code>dir-es-seas5dcms5</code>)</h2>
+<p>Output: <code>&lt;station&gt;_stats_multi.pkl</code></p>
 <div id="6" class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>statdata <span class="op">=</span> {}</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
@@ -327,13 +327,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        wl_dcsm[<span class="st">"wl"</span>], wl_dcsm[<span class="st">"dwind"</span>], WL, bins, caseId<span class="op">=</span>station</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    save_pkl(paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_multi.pkl"</span>), <span class="op">**</span>statdata[station])</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: GW-fit SEAS5-DCSM5 klaar"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: GW fit SEAS5-DCSM5 done"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-2-combineren-met-de-referentiestations-r-chunk-combine" class="level2">
-<h2 class="anchored" data-anchor-id="stap-2-combineren-met-de-referentiestations-r-chunk-combine">Stap 2 – Combineren met de referentiestations (R-chunk <code>combine</code>)</h2>
-<p>Gebruikt <code>&lt;ref&gt;_stats_multi.pkl</code> en <code>&lt;ref&gt;_stats_multi_meas2.pkl</code> van de referentiestations (notebook 3).</p>
-<p>Uitvoer: <code>&lt;station&gt;_stats_multi_meas3.pkl</code> (gebruikt voor de tabellen in <code>6_production_wl.ipynb</code>)</p>
+<section id="step-2-combine-with-the-reference-stations-r-chunk-combine" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-combine-with-the-reference-stations-r-chunk-combine">Step 2 – Combine with the reference stations (R chunk <code>combine</code>)</h2>
+<p>Uses <code>&lt;ref&gt;_stats_multi.pkl</code> and <code>&lt;ref&gt;_stats_multi_meas2.pkl</code> of the reference stations (notebook 3).</p>
+<p>Output: <code>&lt;station&gt;_stats_multi_meas3.pkl</code> (used for the tables in <code>6_production_wl.ipynb</code>)</p>
 <div id="8" class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>meas3 <span class="op">=</span> {}</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
@@ -350,17 +350,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        station<span class="op">=</span>station,</span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    save_pkl(paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_multi_meas3.pkl"</span>), <span class="op">**</span>meas3[station])</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: gecombineerd met </span><span class="sc">{</span>o<span class="sc">}</span><span class="ss"> (omni) en </span><span class="sc">{</span>d<span class="sc">}</span><span class="ss"> (richtingen)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: combined with </span><span class="sc">{</span>o<span class="sc">}</span><span class="ss"> (omni) and </span><span class="sc">{</span>d<span class="sc">}</span><span class="ss"> (directions)"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-3-metingen-van-de-overige-stations-r-chunk-eimeas" class="level2">
-<h2 class="anchored" data-anchor-id="stap-3-metingen-van-de-overige-stations-r-chunk-eimeas">Stap 3 – Metingen van de overige stations (R-chunk <code>eimeas</code>)</h2>
-<p>Lees de gemeten hoogwaterstanden in (gecorrigeerd voor de trend, plus een heel klein toevalsgetal zoals in R). R gebruikt deze alleen voor figuren. Eerst wordt de reeks toevalsgetallen van R voor alle stations van <code>r_stations</code> nagespeeld, zodat elk station precies de toevalsgetallen van de R-run krijgt.</p>
-<p>Uitvoer: <code>&lt;station&gt;_multi_meas.pkl</code></p>
+<section id="step-3-measurements-of-the-other-stations-r-chunk-eimeas" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-measurements-of-the-other-stations-r-chunk-eimeas">Step 3 – Measurements of the other stations (R chunk <code>eimeas</code>)</h2>
+<p>Read the measured high water levels (corrected for the trend, plus a very small random number as in R). R only uses these for figures. First, R’s stream of random numbers is replayed for all stations of <code>r_stations</code>, so that each station gets exactly the random numbers of the R run.</p>
+<p>Output: <code>&lt;station&gt;_multi_meas.pkl</code></p>
 <div id="10" class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>streams <span class="op">=</span> others_random_streams(</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    OTHER_SEED, r_stations, paths.input_path</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># begint zelf met set.seed(180225)</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># starts with set.seed(180225) itself</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    a <span class="op">=</span> read_station_wlmeas(station, paths.input_path, WL_MEASFILE)</span>
@@ -378,9 +378,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="figuur-controle" class="level2">
-<h2 class="anchored" data-anchor-id="figuur-controle">Figuur (controle)</h2>
-<p>De uiteindelijke herhalingstijdwaarden per richting, voor enkele herhalingstijden, per station.</p>
+<section id="figure-check" class="level2">
+<h2 class="anchored" data-anchor-id="figure-check">Figure (check)</h2>
+<p>The final return values per direction, for a few return periods, per station.</p>
 <div id="12" class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    plot_returnlevels(</span>
@@ -388,7 +388,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        bins.cats0,</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        WL.freq,</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        title<span class="op">=</span>station,</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        ylabel<span class="op">=</span><span class="st">"hoogwaterstand [m]"</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        ylabel<span class="op">=</span><span class="st">"high water level [m]"</span>,</span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 

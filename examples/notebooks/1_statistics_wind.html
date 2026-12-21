@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>1. Statistiek van de windschuifspanning uit SEAS5 – kuststatistiek</title>
+<title>1. Statistics of the SEAS5 wind stress – kuststatistiek</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -183,16 +183,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instellingen" id="toc-instellingen" class="nav-link active" data-scroll-target="#instellingen">Instellingen</a></li>
-  <li><a href="#voorbereiding" id="toc-voorbereiding" class="nav-link" data-scroll-target="#voorbereiding">Voorbereiding</a></li>
-  <li><a href="#stap-1-windmetingen-r-chunk-proc-meas2" id="toc-stap-1-windmetingen-r-chunk-proc-meas2" class="nav-link" data-scroll-target="#stap-1-windmetingen-r-chunk-proc-meas2">Stap 1 – Windmetingen (R-chunk <code>proc-meas2</code>)</a></li>
-  <li><a href="#stap-2-model-voor-de-extremaalindex-r-chunk-eiall" id="toc-stap-2-model-voor-de-extremaalindex-r-chunk-eiall" class="nav-link" data-scroll-target="#stap-2-model-voor-de-extremaalindex-r-chunk-eiall">Stap 2 – Model voor de extremaalindex (R-chunk <code>eiall</code>)</a></li>
-  <li><a href="#maak-figuren-directionality-of-extremes" id="toc-maak-figuren-directionality-of-extremes" class="nav-link" data-scroll-target="#maak-figuren-directionality-of-extremes">Maak figuren “Directionality of Extremes”</a></li>
-  <li><a href="#toevalsgetallen-van-r-per-station" id="toc-toevalsgetallen-van-r-per-station" class="nav-link" data-scroll-target="#toevalsgetallen-van-r-per-station">Toevalsgetallen van R per station</a></li>
-  <li><a href="#stap-3-gw-staarten-uit-seas5-r-chunk-dir-es-seas5dcms5" id="toc-stap-3-gw-staarten-uit-seas5-r-chunk-dir-es-seas5dcms5" class="nav-link" data-scroll-target="#stap-3-gw-staarten-uit-seas5-r-chunk-dir-es-seas5dcms5">Stap 3 – GW-staarten uit SEAS5 (R-chunk <code>dir-es-seas5dcms5</code>)</a></li>
-  <li><a href="#stap-4-bootstrap-zonder-modelonzekerheid-r-chunk-dir-estimate-bootstrap1" id="toc-stap-4-bootstrap-zonder-modelonzekerheid-r-chunk-dir-estimate-bootstrap1" class="nav-link" data-scroll-target="#stap-4-bootstrap-zonder-modelonzekerheid-r-chunk-dir-estimate-bootstrap1">Stap 4 – Bootstrap zonder modelonzekerheid (R-chunk <code>dir-estimate-bootstrap1</code>)</a></li>
-  <li><a href="#stap-5-bootstrap-met-modelfout-r-chunk-dir-estimate-bootstrap2" id="toc-stap-5-bootstrap-met-modelfout-r-chunk-dir-estimate-bootstrap2" class="nav-link" data-scroll-target="#stap-5-bootstrap-met-modelfout-r-chunk-dir-estimate-bootstrap2">Stap 5 – Bootstrap met modelfout (R-chunk <code>dir-estimate-bootstrap2</code>)</a></li>
-  <li><a href="#figuur-controle" id="toc-figuur-controle" class="nav-link" data-scroll-target="#figuur-controle">Figuur (controle)</a></li>
+  <li><a href="#settings" id="toc-settings" class="nav-link active" data-scroll-target="#settings">Settings</a></li>
+  <li><a href="#preparation" id="toc-preparation" class="nav-link" data-scroll-target="#preparation">Preparation</a></li>
+  <li><a href="#step-1-wind-measurements-r-chunk-proc-meas2" id="toc-step-1-wind-measurements-r-chunk-proc-meas2" class="nav-link" data-scroll-target="#step-1-wind-measurements-r-chunk-proc-meas2">Step 1 – Wind measurements (R chunk <code>proc-meas2</code>)</a></li>
+  <li><a href="#step-2-model-for-the-extremal-index-r-chunk-eiall" id="toc-step-2-model-for-the-extremal-index-r-chunk-eiall" class="nav-link" data-scroll-target="#step-2-model-for-the-extremal-index-r-chunk-eiall">Step 2 – Model for the extremal index (R chunk <code>eiall</code>)</a></li>
+  <li><a href="#figures-directionality-of-extremes" id="toc-figures-directionality-of-extremes" class="nav-link" data-scroll-target="#figures-directionality-of-extremes">Figures “Directionality of Extremes”</a></li>
+  <li><a href="#rs-random-numbers-per-station" id="toc-rs-random-numbers-per-station" class="nav-link" data-scroll-target="#rs-random-numbers-per-station">R’s random numbers per station</a></li>
+  <li><a href="#step-3-gw-tails-from-seas5-r-chunk-dir-es-seas5dcms5" id="toc-step-3-gw-tails-from-seas5-r-chunk-dir-es-seas5dcms5" class="nav-link" data-scroll-target="#step-3-gw-tails-from-seas5-r-chunk-dir-es-seas5dcms5">Step 3 – GW tails from SEAS5 (R chunk <code>dir-es-seas5dcms5</code>)</a></li>
+  <li><a href="#step-4-bootstrap-without-model-uncertainty-r-chunk-dir-estimate-bootstrap1" id="toc-step-4-bootstrap-without-model-uncertainty-r-chunk-dir-estimate-bootstrap1" class="nav-link" data-scroll-target="#step-4-bootstrap-without-model-uncertainty-r-chunk-dir-estimate-bootstrap1">Step 4 – Bootstrap without model uncertainty (R chunk <code>dir-estimate-bootstrap1</code>)</a></li>
+  <li><a href="#step-5-bootstrap-with-model-error-r-chunk-dir-estimate-bootstrap2" id="toc-step-5-bootstrap-with-model-error-r-chunk-dir-estimate-bootstrap2" class="nav-link" data-scroll-target="#step-5-bootstrap-with-model-error-r-chunk-dir-estimate-bootstrap2">Step 5 – Bootstrap with model error (R chunk <code>dir-estimate-bootstrap2</code>)</a></li>
+  <li><a href="#figure-check" id="toc-figure-check" class="nav-link" data-scroll-target="#figure-check">Figure (check)</a></li>
   </ul>
 </nav>
     </div>
@@ -201,7 +201,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">1. Statistiek van de windschuifspanning uit SEAS5</h1>
+<h1 class="title">1. Statistics of the SEAS5 wind stress</h1>
 </div>
 
 
@@ -218,30 +218,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Python-versie van het R-script <strong><code>statistics-wind10-impr.Rmd</code></strong> (KNMI, februari 2026).</p>
-<p>Dit notebook schat herhalingstijdwaarden (return values) van de windschuifspanning voor SEAS5-roosterpunten bij 7 kuststations (Vlissingen, Hoek van Holland, IJmuiden, Den Helder, West-Terschelling, Huibertgat, Delfzijl):</p>
+<p>Python version of the R script <strong><code>statistics-wind10-impr.Rmd</code></strong> (KNMI, February 2026).</p>
+<p>This notebook estimates return values of the wind stress at SEAS5 grid points near 7 coastal stations (Vlissingen, Hoek van Holland, IJmuiden, Den Helder, West-Terschelling, Huibertgat, Delfzijl):</p>
 <ol type="1">
-<li>inlezen van de windmetingen van de KNMI-stations;</li>
-<li>schatten van het model voor de extremale index uit de metingen;</li>
-<li>fitten van Generalised Weibull-staarten (GW) aan de SEAS5-windschuifspanning, omnidirectioneel en per richtingssector;</li>
-<li>schatten van de onzekerheid met een bootstrap, eerst zonder en daarna met modelfout.</li>
+<li>read the wind measurements of the KNMI stations;</li>
+<li>estimate the model for the extremal index from the measurements;</li>
+<li>fit Generalised Weibull (GW) tails to the SEAS5 wind stress, omnidirectional and per direction sector;</li>
+<li>estimate the uncertainty with a bootstrap, first without and then with model error.</li>
 </ol>
-<p>De resultaten worden als <code>.pkl</code>-bestanden in <code>output_path</code> geschreven, met dezelfde namen en variabelen als de <code>.RData</code>-bestanden van het R-script.</p>
-<p>Elk station krijgt precies de toevalsgetallen die het in de R-run krijgt (<code>set.seed(449723)</code>, alle stations in de volgorde van R). Daarom geeft dit notebook dezelfde resultaten als het R-script, inclusief de bootstrap-trekkingen, ook als je maar één station of de stations in een andere volgorde doorrekent. Voorwaarde: <code>nb</code> en <code>r_stations</code> zijn gelijk aan die van de R-run.</p>
-<p>Rekentijd: ongeveer 1 minuut per bootstrap-trekking per station (100 trekkingen × 7 stations ≈ een halve dag).</p>
-<p>Volgend notebook: <code>2_production_wind.ipynb</code>.</p>
-<section id="instellingen" class="level2">
-<h2 class="anchored" data-anchor-id="instellingen">Instellingen</h2>
-<p>Pas deze zo nodig aan. In <code>stations</code> mag je elke selectie van stations zetten, in elke volgorde. <code>r_stations</code> is de stationslijst van de R-run: daaruit volgen de toevalsgetallen, dus die pas je normaal niet aan. De standaardwaarden van de mappen, van <code>nb</code> en van <code>r_stations</code> staan in <code>kuststatistiek/settings.py</code>.</p>
+<p>The results are written as <code>.pkl</code> files to <code>output_path</code>, with the same names and variables as the <code>.RData</code> files of the R script.</p>
+<p>Each station gets exactly the random numbers it gets in the R run (<code>set.seed(449723)</code>, all stations in the R order). This notebook therefore gives the same results as the R script, bootstrap samples included, also if you run only one station or the stations in a different order. Condition: <code>nb</code> and <code>r_stations</code> are equal to those of the R run.</p>
+<p>Run time: about 1 minute per bootstrap sample per station (100 samples × 7 stations ≈ half a day).</p>
+<p>Next notebook: <code>2_production_wind.ipynb</code>.</p>
+<section id="settings" class="level2">
+<h2 class="anchored" data-anchor-id="settings">Settings</h2>
+<p>Change these if needed. <code>stations</code> can be any selection of stations, in any order. <code>r_stations</code> is the station list of the R run: it determines the random numbers, so normally you do not change it. The default values of the folders, of <code>nb</code> and of <code>r_stations</code> are in <code>kuststatistiek/settings.py</code>.</p>
 <div id="2" class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek <span class="im">import</span> settings</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>input_path <span class="op">=</span> settings.DATA_PATH  <span class="co"># map met de aangeleverde invoerdata</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>output_path <span class="op">=</span> settings.OUTPUT_PATH  <span class="co"># map voor de resultaten</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>nb <span class="op">=</span> settings.NB  <span class="co"># aantal bootstrap-trekkingen (R: nb &lt;- 100)</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>r_stations <span class="op">=</span> settings.WIND_STATIONS  <span class="co"># stationslijst van de R-run, in de volgorde van R</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>input_path <span class="op">=</span> settings.DATA_PATH  <span class="co"># folder with the supplied input data</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>output_path <span class="op">=</span> settings.OUTPUT_PATH  <span class="co"># folder for the results</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>nb <span class="op">=</span> settings.NB  <span class="co"># number of bootstrap samples (R: nb &lt;- 100)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>r_stations <span class="op">=</span> settings.WIND_STATIONS  <span class="co"># station list of the R run, in the R order</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># stations die je wilt doorrekenen (bijvoorbeeld alleen ["hoekvanh"])</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># stations to run (for example only ["hoekvanh"])</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>stations <span class="op">=</span> [</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"vlissing"</span>,</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"hoekvanh"</span>,</span>
@@ -253,9 +253,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="voorbereiding" class="level2">
-<h2 class="anchored" data-anchor-id="voorbereiding">Voorbereiding</h2>
-<p>Laad de functies en de vaste instellingen. <code>RRandom</code> is een kopie van de toevalsgenerator van R, zodat de toevalsgetallen precies die van R zijn.</p>
+<section id="preparation" class="level2">
+<h2 class="anchored" data-anchor-id="preparation">Preparation</h2>
+<p>Load the functions and the fixed settings. <code>RRandom</code> is a copy of R’s random number generator, so the random numbers are exactly those of R.</p>
 <div id="4" class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -292,11 +292,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
 <span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> station <span class="kw">not</span> <span class="kw">in</span> r_stations:</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"station </span><span class="sc">{</span>station<span class="sc">}</span><span class="ss"> staat niet in r_stations"</span>)</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"station </span><span class="sc">{</span>station<span class="sc">}</span><span class="ss"> is not in r_stations"</span>)</span>
 <span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>paths <span class="op">=</span> Paths(input_path<span class="op">=</span>input_path, output_path<span class="op">=</span>output_path)</span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>WIND <span class="op">=</span> wind_settings(nb<span class="op">=</span>nb)  <span class="co"># constanten van het R-script (chunk 'fixed')</span></span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> Bins()  <span class="co"># richtingssectoren</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>WIND <span class="op">=</span> wind_settings(nb<span class="op">=</span>nb)  <span class="co"># constants of the R script (chunk 'fixed')</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> Bins()  <span class="co"># direction sectors</span></span>
 <span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> RRandom(WIND.seed)  <span class="co"># set.seed(449723)</span></span>
 <span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>save_pkl(</span>
@@ -316,10 +316,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(WIND)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-1-windmetingen-r-chunk-proc-meas2" class="level2">
-<h2 class="anchored" data-anchor-id="stap-1-windmetingen-r-chunk-proc-meas2">Stap 1 – Windmetingen (R-chunk <code>proc-meas2</code>)</h2>
-<p>Lees de uurlijkse windmetingen van de KNMI-stations in (West-Terschelling (station 250): potentiële wind) en verwijder ontbrekende waarden. Net als in R wordt een heel klein toevalsgetal bij de windsnelheid opgeteld, zodat er geen gelijke waarden zijn.</p>
-<p>Uitvoer: <code>processed-windmeas-&lt;station&gt;.pkl</code></p>
+<section id="step-1-wind-measurements-r-chunk-proc-meas2" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-wind-measurements-r-chunk-proc-meas2">Step 1 – Wind measurements (R chunk <code>proc-meas2</code>)</h2>
+<p>Read the hourly wind measurements of the KNMI stations (West-Terschelling (station 250): potential wind) and remove missing values. As in R, a very small random number is added to the wind speed, so that there are no equal values.</p>
+<p>Output: <code>processed-windmeas-&lt;station&gt;.pkl</code></p>
 <div id="6" class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>windmeas <span class="op">=</span> {}</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station, name <span class="kw">in</span> <span class="bu">zip</span>(WIND_MEASSTATIONS, WIND_MEASSTATIONNAME):</span>
@@ -335,13 +335,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    windsp <span class="op">=</span> windsp <span class="op">+</span> (rng.runif(Nm) <span class="op">-</span> <span class="fl">0.5</span>) <span class="op">*</span> <span class="fl">0.001</span></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    windmeas[name] <span class="op">=</span> <span class="bu">dict</span>(dt_wind<span class="op">=</span>dt_wind, windsp<span class="op">=</span>windsp, winddir<span class="op">=</span>winddir, Nm<span class="op">=</span>Nm)</span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    save_pkl(paths.out(<span class="ss">f"processed-windmeas-</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">.pkl"</span>), <span class="op">**</span>windmeas[name])</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>Nm<span class="sc">}</span><span class="ss"> uurwaarden"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>Nm<span class="sc">}</span><span class="ss"> hourly values"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-2-model-voor-de-extremaalindex-r-chunk-eiall" class="level2">
-<h2 class="anchored" data-anchor-id="stap-2-model-voor-de-extremaalindex-r-chunk-eiall">Stap 2 – Model voor de extremaalindex (R-chunk <code>eiall</code>)</h2>
-<p>Schat de extremaalindex (het clusteren van extremen in de tijd) uit de wintermetingen van alle stations samen, en fit het model voor de extremaalindex als functie van de drempel. De uiteindelijk gehanteerde extremaalindex, EIvalue is gelijk aan 6.</p>
-<p>Uitvoer: <code>eimdl.pkl</code></p>
+<section id="step-2-model-for-the-extremal-index-r-chunk-eiall" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-model-for-the-extremal-index-r-chunk-eiall">Step 2 – Model for the extremal index (R chunk <code>eiall</code>)</h2>
+<p>Estimate the extremal index (the clustering of extremes in time) from the winter measurements of all stations together, and fit the model for the extremal index as a function of the threshold. The extremal index that is finally used, EIvalue, is equal to 6.</p>
+<p>Output: <code>eimdl.pkl</code></p>
 <div id="8" class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ps, eifs <span class="op">=</span> [], []</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> WIND_MEASSTATIONNAME:</span>
@@ -356,7 +356,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="9" class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">6</span>))</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># metingen (uurwaarden), uit stap 2</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># measurements (hourly values), from step 2</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j, (p, eifs_station) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">zip</span>(ps, eifs)):</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    ax.plot(</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        p[:<span class="dv">49</span>],</span>
@@ -368,7 +368,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="st">"Measurements"</span> <span class="cf">if</span> j <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> <span class="va">None</span>,</span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co"># SEAS5-windschuifspanning (6-uurwaarden, daarom gedeeld door 6)</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co"># SEAS5 wind stress (6-hourly values, hence divided by 6)</span></span>
 <span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j, station <span class="kw">in</span> <span class="bu">enumerate</span>(r_stations):</span>
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    seas5 <span class="op">=</span> read_seas5_wind(station, paths.input_path)</span>
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    winter <span class="op">=</span> pd.DatetimeIndex(seas5[<span class="st">"dt"</span>]).month.isin([<span class="dv">12</span>, <span class="dv">1</span>, <span class="dv">2</span>])</span>
@@ -381,7 +381,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>        label<span class="op">=</span><span class="st">"SEAS5 data"</span> <span class="cf">if</span> j <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> <span class="va">None</span>,</span>
 <span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="co"># het model eimdl en de afgevlakte versie die voor de correctie wordt gebruikt</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="co"># the model eimdl and the smoothed version that is used for the correction</span></span>
 <span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="fl">25.01</span>, <span class="fl">0.1</span>)</span>
 <span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> eimdl[<span class="st">"coefficients"</span>][<span class="dv">1</span>], eimdl[<span class="st">"coefficients"</span>][<span class="dv">0</span>] <span class="op">-</span> np.log(WIND.EIvalue <span class="op">/</span> <span class="dv">6</span>)</span>
 <span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>ax.plot(</span>
@@ -396,7 +396,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>    np.exp(b <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> np.tanh(y <span class="op">/</span> (<span class="op">-</span>b <span class="op">/</span> a)))),</span>
 <span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>    <span class="st">":"</span>,</span>
 <span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">"tab:orange"</span>,</span>
-<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="st">"correctie met $EI_</span><span class="sc">{lim}</span><span class="st">$"</span>,</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="st">"correction with $EI_</span><span class="sc">{lim}</span><span class="st">$"</span>,</span>
 <span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(</span>
@@ -416,27 +416,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="maak-figuren-directionality-of-extremes" class="level2">
-<h2 class="anchored" data-anchor-id="maak-figuren-directionality-of-extremes">Maak figuren “Directionality of Extremes”</h2>
+<section id="figures-directionality-of-extremes" class="level2">
+<h2 class="anchored" data-anchor-id="figures-directionality-of-extremes">Figures “Directionality of Extremes”</h2>
 <div id="11" class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>lc1 <span class="op">=</span> bins.lcats <span class="op">-</span> <span class="dv">1</span>  <span class="co"># de 16 overlappende sectoren van 45 graden (zonder omni)</span></span>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>lc1 <span class="op">=</span> bins.lcats <span class="op">-</span> <span class="dv">1</span>  <span class="co"># the 16 overlapping sectors of 45 degrees (without omni)</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j, naam <span class="kw">in</span> <span class="bu">enumerate</span>(WIND_STATIONNAME):</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> naam <span class="op">==</span> <span class="st">"Delfzijl"</span>:</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        seas5 <span class="op">=</span> read_seas5_wind(WIND_CSTATIONSYS5[j], paths.input_path)</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        meting <span class="op">=</span> windmeas[WIND_MEASSTATIONNAME[j]]</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">6</span>))</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="co"># zwart: SEAS5-windschuifspanning (100000 hoogste waarden), blauw: gemeten windsnelheid</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="co"># black: SEAS5 wind stress (100000 highest values), blue: measured wind speed</span></span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> waarde, richting, nmax, nlabels, kleur <span class="kw">in</span> [</span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>            (seas5[<span class="st">"mstress"</span>], seas5[<span class="st">"dstress"</span>], <span class="dv">100000</span>, <span class="dv">5</span>, <span class="st">"black"</span>),</span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>            (meting[<span class="st">"windsp"</span>], meting[<span class="st">"winddir"</span>], <span class="va">None</span>, <span class="dv">4</span>, <span class="st">"blue"</span>),</span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        ]:</span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>            N <span class="op">=</span> <span class="bu">len</span>(waarde)</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>            volgorde <span class="op">=</span> np.argsort(<span class="op">-</span>waarde, kind<span class="op">=</span><span class="st">"stable"</span>)[:nmax]  <span class="co"># van hoog naar laag</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>            volgorde <span class="op">=</span> np.argsort(<span class="op">-</span>waarde, kind<span class="op">=</span><span class="st">"stable"</span>)[:nmax]  <span class="co"># from high to low</span></span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>            cat <span class="op">=</span> assigncat(richting[volgorde], bins.lbin[:lc1], bins.ubin[:lc1])</span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(lc1):</span>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>                rang <span class="op">=</span> (</span>
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>                    np.flatnonzero(cat[:, i]) <span class="op">+</span> <span class="dv">1</span></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>                )  <span class="co"># rangnummers van de waarden in sector i</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>                )  <span class="co"># ranks of the values in sector i</span></span>
 <span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="bu">len</span>(rang) <span class="op">==</span> <span class="dv">0</span>:</span>
 <span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">continue</span></span>
 <span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>                ax.plot(</span>
@@ -472,17 +472,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>        plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="toevalsgetallen-van-r-per-station" class="level2">
-<h2 class="anchored" data-anchor-id="toevalsgetallen-van-r-per-station">Toevalsgetallen van R per station</h2>
-<p>In R komen alle toevalsgetallen uit één reeks, die station na station wordt gebruikt. Hier wordt die reeks voor alle stations van <code>r_stations</code> nagespeeld (alleen het trekken, zonder fits; dit duurt ongeveer een halve minuut). Voor elk station en elke bootstrap-stap wordt bewaard waar de reeks van dat station begint. Zo krijgt elk station in stap 4 en 5 precies de toevalsgetallen van de R-run, welke stations je ook doorrekent.</p>
+<section id="rs-random-numbers-per-station" class="level2">
+<h2 class="anchored" data-anchor-id="rs-random-numbers-per-station">R’s random numbers per station</h2>
+<p>In R, all random numbers come from one stream, which is used station after station. Here that stream is replayed for all stations of <code>r_stations</code> (only the drawing, without fits; this takes about half a minute). For each station and each bootstrap step, the position where the stream of that station starts is stored. This way, each station gets exactly the random numbers of the R run in steps 4 and 5, whichever stations you run.</p>
 <div id="13" class="cell">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>streams <span class="op">=</span> wind_random_streams(rng, r_stations, nb, paths.input_path)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-3-gw-staarten-uit-seas5-r-chunk-dir-es-seas5dcms5" class="level2">
-<h2 class="anchored" data-anchor-id="stap-3-gw-staarten-uit-seas5-r-chunk-dir-es-seas5dcms5">Stap 3 – GW-staarten uit SEAS5 (R-chunk <code>dir-es-seas5dcms5</code>)</h2>
-<p>Fit de Generalised Weibull-staart aan de SEAS5-windschuifspanning, omnidirectioneel en per richtingssector.</p>
-<p>Uitvoer: <code>&lt;station&gt;_stats_wind.pkl</code></p>
+<section id="step-3-gw-tails-from-seas5-r-chunk-dir-es-seas5dcms5" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-gw-tails-from-seas5-r-chunk-dir-es-seas5dcms5">Step 3 – GW tails from SEAS5 (R chunk <code>dir-es-seas5dcms5</code>)</h2>
+<p>Fit the Generalised Weibull tail to the SEAS5 wind stress, omnidirectional and per direction sector.</p>
+<p>Output: <code>&lt;station&gt;_stats_wind.pkl</code></p>
 <div id="15" class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>statdata <span class="op">=</span> {}</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
@@ -491,7 +491,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>        seas5[<span class="st">"mstress"</span>], seas5[<span class="st">"dstress"</span>], WIND, bins, caseId<span class="op">=</span>station</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    save_pkl(paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_wind.pkl"</span>), <span class="op">**</span>statdata[station])</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: GW-fit klaar"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: GW fit done"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div id="16" class="cell">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> [<span class="st">"vlissing"</span>]:</span>
@@ -516,12 +516,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-4-bootstrap-zonder-modelonzekerheid-r-chunk-dir-estimate-bootstrap1" class="level2">
-<h2 class="anchored" data-anchor-id="stap-4-bootstrap-zonder-modelonzekerheid-r-chunk-dir-estimate-bootstrap1">Stap 4 – Bootstrap zonder modelonzekerheid (R-chunk <code>dir-estimate-bootstrap1</code>)</h2>
-<p>Trek <code>nb</code> bootstrap-steekproeven uit de SEAS5-data (er worden hele blokken data herbemonsterd) en herhaal de GW-fit voor elke steekproef. Dit geeft de statistische onzekerheid van de schattingen.</p>
-<p>Uitvoer: <code>&lt;station&gt;_stats_wind_bootdata.pkl</code> (de steekproeven) en <code>&lt;station&gt;_stats_wind_boot1.pkl</code> (de resultaten)</p>
+<section id="step-4-bootstrap-without-model-uncertainty-r-chunk-dir-estimate-bootstrap1" class="level2">
+<h2 class="anchored" data-anchor-id="step-4-bootstrap-without-model-uncertainty-r-chunk-dir-estimate-bootstrap1">Step 4 – Bootstrap without model uncertainty (R chunk <code>dir-estimate-bootstrap1</code>)</h2>
+<p>Draw <code>nb</code> bootstrap samples from the SEAS5 data (whole blocks of data are resampled) and repeat the GW fit for each sample. This gives the statistical uncertainty of the estimates.</p>
+<p>Output: <code>&lt;station&gt;_stats_wind_bootdata.pkl</code> (the samples) and <code>&lt;station&gt;_stats_wind_boot1.pkl</code> (the results)</p>
 <div id="18" class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># variabelen van stats_wind die worden overgenomen in boot1 en boot2</span></span>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># variables of stats_wind that are copied to boot1 and boot2</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>stats_keys <span class="op">=</span> [</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"esGWdir"</span>,</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"esGW"</span>,</span>
@@ -568,7 +568,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>        theta0sd<span class="op">=</span>r_apply_sd(bs[<span class="st">"theta0bs"</span>], <span class="dv">1</span>),</span>
 <span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>        theta0dirbs<span class="op">=</span>bs[<span class="st">"theta0dirbs"</span>],</span>
 <span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: bootstrap zonder modelonzekerheid klaar"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: bootstrap without model uncertainty done"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div id="19" class="cell">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> [<span class="st">"vlissing"</span>]:</span>
@@ -585,10 +585,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-5-bootstrap-met-modelfout-r-chunk-dir-estimate-bootstrap2" class="level2">
-<h2 class="anchored" data-anchor-id="stap-5-bootstrap-met-modelfout-r-chunk-dir-estimate-bootstrap2">Stap 5 – Bootstrap met modelfout (R-chunk <code>dir-estimate-bootstrap2</code>)</h2>
-<p>Dezelfde bootstrap-steekproeven, maar nu wordt bij elke steekproef een toevallige modelfout opgeteld bij de vormparameter (standaardafwijking <code>modelstd</code>) en bij de schaal (<code>scalestd</code>). Deze resultaten worden gebruikt voor de tabellen.</p>
-<p>Uitvoer: <code>&lt;station&gt;_stats_wind_boot2.pkl</code></p>
+<section id="step-5-bootstrap-with-model-error-r-chunk-dir-estimate-bootstrap2" class="level2">
+<h2 class="anchored" data-anchor-id="step-5-bootstrap-with-model-error-r-chunk-dir-estimate-bootstrap2">Step 5 – Bootstrap with model error (R chunk <code>dir-estimate-bootstrap2</code>)</h2>
+<p>The same bootstrap samples, but now a random model error is added to the shape parameter (standard deviation <code>modelstd</code>) and to the scale (<code>scalestd</code>) for each sample. These results are used for the tables.</p>
+<p>Output: <code>&lt;station&gt;_stats_wind_boot2.pkl</code></p>
 <div id="21" class="cell">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    seas5 <span class="op">=</span> read_seas5_wind(station, paths.input_path)</span>
@@ -618,12 +618,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>        theta00sd<span class="op">=</span>r_apply_sd(theta00bs, <span class="dv">1</span>),</span>
 <span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>        theta00dirbs<span class="op">=</span>theta00dirbs,</span>
 <span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: bootstrap met modelonzekerheid klaar"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: bootstrap with model uncertainty done"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="figuur-controle" class="level2">
-<h2 class="anchored" data-anchor-id="figuur-controle">Figuur (controle)</h2>
-<p>Herhalingstijdwaarden van de windschuifspanning per richting, voor enkele herhalingstijden, per station. (De overige figuren van het R-script zijn hier niet overgenomen.)</p>
+<section id="figure-check" class="level2">
+<h2 class="anchored" data-anchor-id="figure-check">Figure (check)</h2>
+<p>Return values of the wind stress per direction, for a few return periods, per station. (The other figures of the R script are not included here.)</p>
 <div id="23" class="cell">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> [<span class="st">"vlissing"</span>]:</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    naam <span class="op">=</span> WIND_STATIONNAME[r_stations.index(station)]</span>

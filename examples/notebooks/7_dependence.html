@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>7. Afhankelijkheid tussen waterstand en wind – kuststatistiek</title>
+<title>7. Dependence between water level and wind – kuststatistiek</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -183,11 +183,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instellingen" id="toc-instellingen" class="nav-link active" data-scroll-target="#instellingen">Instellingen</a></li>
-  <li><a href="#voorbereiding" id="toc-voorbereiding" class="nav-link" data-scroll-target="#voorbereiding">Voorbereiding</a></li>
-  <li><a href="#de-twee-schatters-r-functies-estimates.r-en-estimaterho.r" id="toc-de-twee-schatters-r-functies-estimates.r-en-estimaterho.r" class="nav-link" data-scroll-target="#de-twee-schatters-r-functies-estimates.r-en-estimaterho.r">De twee schatters (R-functies <code>estimates.R</code> en <code>estimaterho.R</code>)</a></li>
-  <li><a href="#seas5-dcsm5-data-inlezen" id="toc-seas5-dcsm5-data-inlezen" class="nav-link" data-scroll-target="#seas5-dcsm5-data-inlezen">SEAS5-DCSM5-data inlezen</a></li>
-  <li><a href="#s-waarden-en-correlatiecoëfficiënten-r-chunk-svalues" id="toc-s-waarden-en-correlatiecoëfficiënten-r-chunk-svalues" class="nav-link" data-scroll-target="#s-waarden-en-correlatiecoëfficiënten-r-chunk-svalues">s-waarden en correlatiecoëfficiënten (R-chunk <code>svalues</code>)</a></li>
+  <li><a href="#settings" id="toc-settings" class="nav-link active" data-scroll-target="#settings">Settings</a></li>
+  <li><a href="#preparation" id="toc-preparation" class="nav-link" data-scroll-target="#preparation">Preparation</a></li>
+  <li><a href="#the-two-estimators-r-functions-estimates.r-and-estimaterho.r" id="toc-the-two-estimators-r-functions-estimates.r-and-estimaterho.r" class="nav-link" data-scroll-target="#the-two-estimators-r-functions-estimates.r-and-estimaterho.r">The two estimators (R functions <code>estimates.R</code> and <code>estimaterho.R</code>)</a></li>
+  <li><a href="#read-the-seas5-dcsm5-data" id="toc-read-the-seas5-dcsm5-data" class="nav-link" data-scroll-target="#read-the-seas5-dcsm5-data">Read the SEAS5-DCSM5 data</a></li>
+  <li><a href="#s-values-and-correlation-coefficients-r-chunk-svalues" id="toc-s-values-and-correlation-coefficients-r-chunk-svalues" class="nav-link" data-scroll-target="#s-values-and-correlation-coefficients-r-chunk-svalues">s-values and correlation coefficients (R chunk <code>svalues</code>)</a></li>
   </ul>
 </nav>
     </div>
@@ -196,7 +196,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">7. Afhankelijkheid tussen waterstand en wind</h1>
+<h1 class="title">7. Dependence between water level and wind</h1>
 </div>
 
 
@@ -213,19 +213,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Python-versie van de productie-chunk van het R-script <strong><code>dependence-wlwind10-impr.Rmd</code></strong> (<em>Produce s-values and corrcoefs for all tidal stations from SEAS5-DCSM-5 data</em>).</p>
-<p>Per station en windrichtingssector worden uit de SEAS5-DCSM5-data twee maten geschat voor de afhankelijkheid tussen extreme hoogwaterstand en windschuifspanning: - de <strong>s-waarde</strong>: de standaardafwijking van het verschil tussen waterstand en windschuifspanning, beide getransformeerd naar een standaard-exponentiële verdeling (zie paragraaf 4.5 van het rapport WBI-2017 basisstochasten); - de <strong>extremale correlatiecoëfficiënt</strong> van een Gaussisch copulamodel.</p>
-<p>Beide gebruiken de drempel <code>pthreshold[kthresh]</code> (= 0,012). In dit notebook worden geen toevalsgetallen gebruikt. De eerdere chunks van het R-script vergelijken metingen en modeldata alleen in figuren; die zijn niet overgenomen.</p>
-<p><strong>Gebruik:</strong> controleer de instellingen hieronder en voer daarna alle cellen uit. Dit notebook heeft alleen de invoerdata nodig. De waarden per station hangen niet af van de andere stations: je kunt elke selectie van stations in elke volgorde doorrekenen. De csv-bestanden hebben één regel per station, in de volgorde van <code>stations</code>; alleen met de volledige lijst in de standaardvolgorde zijn ze tekstueel gelijk aan die van R.</p>
-<p>Uitvoer (dezelfde bestanden als het R-script, in <code>output_path</code>): - <code>svalues_2035_{22hdeg,30deg}_0p012_versionFeb2026.csv</code>, <code>corrcoefs_2035_{22hdeg,30deg}_0p012_versionFeb2026.csv</code> - dezelfde tabellen als <code>svalues_2035_*.pkl</code> / <code>corrcoefs_2035_*.pkl</code></p>
-<section id="instellingen" class="level2">
-<h2 class="anchored" data-anchor-id="instellingen">Instellingen</h2>
-<p>De standaardwaarden van de mappen staan in <code>kuststatistiek/settings.py</code>.</p>
+<p>Python version of the production chunk of the R script <strong><code>dependence-wlwind10-impr.Rmd</code></strong> (<em>Produce s-values and corrcoefs for all tidal stations from SEAS5-DCSM-5 data</em>).</p>
+<p>Per station and wind direction sector, two measures of the dependence between extreme high water level and wind stress are estimated from the SEAS5-DCSM5 data: - the <strong>s-value</strong>: the standard deviation of the difference between water level and wind stress, both transformed to a standard exponential distribution (see section 4.5 of the report WBI-2017 basisstochasten); - the <strong>extremal correlation coefficient</strong> of a Gaussian copula model.</p>
+<p>Both use the threshold <code>pthreshold[kthresh]</code> (= 0.012). No random numbers are used in this notebook. The earlier chunks of the R script only compare measurements and model data in figures; these are not included.</p>
+<p><strong>Usage:</strong> check the settings below and then run all cells. This notebook only needs the input data. The values per station do not depend on the other stations: you can run any selection of stations in any order. The csv files have one row per station, in the order of <code>stations</code>; only with the full list in the default order are they textually equal to those of R.</p>
+<p>Output (the same files as the R script, in <code>output_path</code>): - <code>svalues_2035_{22hdeg,30deg}_0p012_versionFeb2026.csv</code>, <code>corrcoefs_2035_{22hdeg,30deg}_0p012_versionFeb2026.csv</code> - the same tables as <code>svalues_2035_*.pkl</code> / <code>corrcoefs_2035_*.pkl</code></p>
+<section id="settings" class="level2">
+<h2 class="anchored" data-anchor-id="settings">Settings</h2>
+<p>The default values of the folders are in <code>kuststatistiek/settings.py</code>.</p>
 <div id="2" class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek <span class="im">import</span> settings</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>input_path <span class="op">=</span> settings.DATA_PATH  <span class="co"># map met de aangeleverde invoerdata</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>output_path <span class="op">=</span> settings.OUTPUT_PATH  <span class="co"># map voor de resultaten</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>input_path <span class="op">=</span> settings.DATA_PATH  <span class="co"># folder with the supplied input data</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>output_path <span class="op">=</span> settings.OUTPUT_PATH  <span class="co"># folder for the results</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>stations <span class="op">=</span> [</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"hansweert"</span>,</span>
@@ -243,8 +243,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="voorbereiding" class="level2">
-<h2 class="anchored" data-anchor-id="voorbereiding">Voorbereiding</h2>
+<section id="preparation" class="level2">
+<h2 class="anchored" data-anchor-id="preparation">Preparation</h2>
 <div id="4" class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -266,21 +266,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>bins, pbins <span class="op">=</span> (</span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    Bins(),</span>
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    ProductionBins(),</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># sectoren van 22,5 graden (bins) en van 30 graden (pbins)</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># sectors of 22.5 degrees (bins) and of 30 degrees (pbins)</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> WL.pthreshold[</span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    WL.kthresh <span class="op">-</span> <span class="dv">1</span></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>]  <span class="co"># drempel: het deel van de data dat wordt gebruikt (0,012)</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>]  <span class="co"># threshold: the fraction of the data that is used (0.012)</span></span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Net als in R gebruikt Hansweert de SEAS5-DCSM5-data van Vlissingen.</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co"># As in R, Hansweert uses the SEAS5-DCSM5 data of Vlissingen.</span></span>
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>stationref <span class="op">=</span> [<span class="st">"vlissing"</span> <span class="cf">if</span> station <span class="op">==</span> <span class="st">"hansweert"</span> <span class="cf">else</span> station <span class="cf">for</span> station <span class="kw">in</span> stations]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="de-twee-schatters-r-functies-estimates.r-en-estimaterho.r" class="level2">
-<h2 class="anchored" data-anchor-id="de-twee-schatters-r-functies-estimates.r-en-estimaterho.r">De twee schatters (R-functies <code>estimates.R</code> en <code>estimaterho.R</code>)</h2>
+<section id="the-two-estimators-r-functions-estimates.r-and-estimaterho.r" class="level2">
+<h2 class="anchored" data-anchor-id="the-two-estimators-r-functions-estimates.r-and-estimaterho.r">The two estimators (R functions <code>estimates.R</code> and <code>estimaterho.R</code>)</h2>
 <div id="6" class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> estimates(wl, windsp, winddir, lbin0, ubin0, n):</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""s-waarde per sector: standaardafwijking van het verschil van de exponentieel getransformeerde variabelen,</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">    voor het deel n van de data met de grootste som."""</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""s-value per sector: standard deviation of the difference of the exponentially transformed variables,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">    for the fraction n of the data with the largest sum."""</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    cat0 <span class="op">=</span> assigncat(winddir, lbin0, ubin0)</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    svalue <span class="op">=</span> np.full(<span class="bu">len</span>(lbin0), np.nan)</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(lbin0)):</span>
@@ -297,9 +297,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> estimaterho(wl, windsp, winddir, lbin0, ubin0, n):</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Extremale correlatiecoëfficiënt per sector.</span></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co">    Let op (zoals in R): n wordt in de eerste sector vervangen door een aantal, dat ook voor alle volgende</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="co">    sectoren wordt gebruikt."""</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Extremal correlation coefficient per sector.</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co">    Note (as in R): in the first sector, n is replaced by a number, which is also used for all following</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="co">    sectors."""</span></span>
 <span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    cat0 <span class="op">=</span> assigncat(winddir, lbin0, ubin0)</span>
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    rho <span class="op">=</span> np.full(<span class="bu">len</span>(lbin0), np.nan)</span>
 <span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(lbin0)):</span>
@@ -315,36 +315,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rho</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="seas5-dcsm5-data-inlezen" class="level2">
-<h2 class="anchored" data-anchor-id="seas5-dcsm5-data-inlezen">SEAS5-DCSM5-data inlezen</h2>
-<p>Waterstand <code>wl</code>, windschuifspanning <code>mstress</code> en richting van de windschuifspanning <code>dstress</code> per station.</p>
+<section id="read-the-seas5-dcsm5-data" class="level2">
+<h2 class="anchored" data-anchor-id="read-the-seas5-dcsm5-data">Read the SEAS5-DCSM5 data</h2>
+<p>Water level <code>wl</code>, wind stress <code>mstress</code> and direction of the wind stress <code>dstress</code> per station.</p>
 <div id="8" class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> {}</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> <span class="bu">dict</span>.fromkeys(stationref):  <span class="co"># elk station één keer</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> <span class="bu">dict</span>.fromkeys(stationref):  <span class="co"># each station once</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> read_seas5_multi(station, paths.input_path)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    data[station] <span class="op">=</span> (d[<span class="st">"wl"</span>], d[<span class="st">"mstress"</span>], d[<span class="st">"dstress"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="s-waarden-en-correlatiecoëfficiënten-r-chunk-svalues" class="level2">
-<h2 class="anchored" data-anchor-id="s-waarden-en-correlatiecoëfficiënten-r-chunk-svalues">s-waarden en correlatiecoëfficiënten (R-chunk <code>svalues</code>)</h2>
-<p>Eerst voor sectoren van 22,5 graden, daarna voor sectoren van 30 graden.</p>
+<section id="s-values-and-correlation-coefficients-r-chunk-svalues" class="level2">
+<h2 class="anchored" data-anchor-id="s-values-and-correlation-coefficients-r-chunk-svalues">s-values and correlation coefficients (R chunk <code>svalues</code>)</h2>
+<p>First for sectors of 22.5 degrees, then for sectors of 30 degrees.</p>
 <div id="10" class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>outchar <span class="op">=</span> r_as_character(r_signif(p, <span class="dv">2</span>)).replace(</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"."</span>, <span class="st">"p"</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># "0p012" in de bestandsnamen</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># "0p012" in the file names</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tag, lb, ub, cats <span class="kw">in</span> [</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"22hdeg"</span>, bins.lbin0, bins.ubin0, bins.cats0),</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"30deg"</span>, pbins.lbin30, pbins.ubin30, pbins.cats30),</span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>]:</span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    TT <span class="op">=</span> np.<span class="bu">round</span>(</span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        np.array([estimates(<span class="op">*</span>data[s], lb, ub, p) <span class="cf">for</span> s <span class="kw">in</span> stationref]), <span class="dv">1</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    )  <span class="co"># s-waarden</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    )  <span class="co"># s-values</span></span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    UU <span class="op">=</span> np.<span class="bu">round</span>(</span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        np.array([estimaterho(<span class="op">*</span>data[s], lb, ub, p) <span class="cf">for</span> s <span class="kw">in</span> stationref]), <span class="dv">2</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    )  <span class="co"># correlatiecoëfficiënten</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    )  <span class="co"># correlation coefficients</span></span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    colnames <span class="op">=</span> [<span class="st">"stationsys5"</span>] <span class="op">+</span> [</span>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"X"</span> <span class="op">+</span> r_as_character(c) <span class="cf">for</span> c <span class="kw">in</span> cats</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    ]  <span class="co"># kolomnamen zoals R's data.frame()</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    ]  <span class="co"># column names as R's data.frame()</span></span>
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    directions <span class="op">=</span> [r_as_character(c) <span class="cf">for</span> c <span class="kw">in</span> cats]</span>
 <span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    save_pkl(</span>
 <span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        paths.out(<span class="ss">f"svalues_2035_</span><span class="sc">{</span>tag<span class="sc">}</span><span class="ss">.pkl"</span>),</span>
@@ -372,7 +372,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>        colnames,</span>
 <span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>        row_names<span class="op">=</span><span class="va">False</span>,</span>
 <span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"afhankelijkheid </span><span class="sc">{</span>tag<span class="sc">}</span><span class="ss"> klaar"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"dependence </span><span class="sc">{</span>tag<span class="sc">}</span><span class="ss"> done"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 

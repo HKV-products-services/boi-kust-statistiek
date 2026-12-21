@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5. Statistiek van de hoogwaterstand, Texel Noordzee – kuststatistiek</title>
+<title>5. Statistics of the high water level, Texel Noordzee – kuststatistiek</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -183,15 +183,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instellingen" id="toc-instellingen" class="nav-link active" data-scroll-target="#instellingen">Instellingen</a></li>
-  <li><a href="#voorbereiding" id="toc-voorbereiding" class="nav-link" data-scroll-target="#voorbereiding">Voorbereiding</a></li>
-  <li><a href="#stap-1-seas5-dcsm5-data-bij-p315-r-chunk-eiseas5" id="toc-stap-1-seas5-dcsm5-data-bij-p315-r-chunk-eiseas5" class="nav-link" data-scroll-target="#stap-1-seas5-dcsm5-data-bij-p315-r-chunk-eiseas5">Stap 1 – SEAS5-DCSM5-data bij p315 (R-chunk <code>eiseas5</code>)</a></li>
-  <li><a href="#stap-2-metingen-r-chunk-eimeas" id="toc-stap-2-metingen-r-chunk-eimeas" class="nav-link" data-scroll-target="#stap-2-metingen-r-chunk-eimeas">Stap 2 – Metingen (R-chunk <code>eimeas</code>)</a></li>
-  <li><a href="#stap-3-gw-staart-uit-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" id="toc-stap-3-gw-staart-uit-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" class="nav-link" data-scroll-target="#stap-3-gw-staart-uit-seas5-dcsm5-r-chunk-dir-es-seas5dcms5">Stap 3 – GW-staart uit SEAS5-DCSM5 (R-chunk <code>dir-es-seas5dcms5</code>)</a></li>
-  <li><a href="#stap-4-gw-staart-uit-de-metingen-r-chunk-omni-estimates-meas" id="toc-stap-4-gw-staart-uit-de-metingen-r-chunk-omni-estimates-meas" class="nav-link" data-scroll-target="#stap-4-gw-staart-uit-de-metingen-r-chunk-omni-estimates-meas">Stap 4 – GW-staart uit de metingen (R-chunk <code>omni-estimates-meas</code>)</a></li>
-  <li><a href="#stap-5-bootstrap-met-modelfout-r-chunk-dir-estimate-meas-bootstrap-moderr" id="toc-stap-5-bootstrap-met-modelfout-r-chunk-dir-estimate-meas-bootstrap-moderr" class="nav-link" data-scroll-target="#stap-5-bootstrap-met-modelfout-r-chunk-dir-estimate-meas-bootstrap-moderr">Stap 5 – Bootstrap met modelfout (R-chunk <code>dir-estimate-meas-bootstrap-moderr</code>)</a></li>
-  <li><a href="#stap-6-weibull-refit-en-tabellen-r-chunk-wblfit" id="toc-stap-6-weibull-refit-en-tabellen-r-chunk-wblfit" class="nav-link" data-scroll-target="#stap-6-weibull-refit-en-tabellen-r-chunk-wblfit">Stap 6 – Weibull-refit en tabellen (R-chunk <code>wblfit</code>)</a></li>
-  <li><a href="#stap-7-bootstrap-van-alleen-de-schaalschatting-r-chunk-bootstrap-the-scale-estimates-only" id="toc-stap-7-bootstrap-van-alleen-de-schaalschatting-r-chunk-bootstrap-the-scale-estimates-only" class="nav-link" data-scroll-target="#stap-7-bootstrap-van-alleen-de-schaalschatting-r-chunk-bootstrap-the-scale-estimates-only">Stap 7 – Bootstrap van alleen de schaalschatting (R-chunk <em>Bootstrap the scale estimates only</em>)</a></li>
+  <li><a href="#settings" id="toc-settings" class="nav-link active" data-scroll-target="#settings">Settings</a></li>
+  <li><a href="#preparation" id="toc-preparation" class="nav-link" data-scroll-target="#preparation">Preparation</a></li>
+  <li><a href="#step-1-seas5-dcsm5-data-at-p315-r-chunk-eiseas5" id="toc-step-1-seas5-dcsm5-data-at-p315-r-chunk-eiseas5" class="nav-link" data-scroll-target="#step-1-seas5-dcsm5-data-at-p315-r-chunk-eiseas5">Step 1 – SEAS5-DCSM5 data at p315 (R chunk <code>eiseas5</code>)</a></li>
+  <li><a href="#step-2-measurements-r-chunk-eimeas" id="toc-step-2-measurements-r-chunk-eimeas" class="nav-link" data-scroll-target="#step-2-measurements-r-chunk-eimeas">Step 2 – Measurements (R chunk <code>eimeas</code>)</a></li>
+  <li><a href="#step-3-gw-tail-from-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" id="toc-step-3-gw-tail-from-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" class="nav-link" data-scroll-target="#step-3-gw-tail-from-seas5-dcsm5-r-chunk-dir-es-seas5dcms5">Step 3 – GW tail from SEAS5-DCSM5 (R chunk <code>dir-es-seas5dcms5</code>)</a></li>
+  <li><a href="#step-4-gw-tail-from-the-measurements-r-chunk-omni-estimates-meas" id="toc-step-4-gw-tail-from-the-measurements-r-chunk-omni-estimates-meas" class="nav-link" data-scroll-target="#step-4-gw-tail-from-the-measurements-r-chunk-omni-estimates-meas">Step 4 – GW tail from the measurements (R chunk <code>omni-estimates-meas</code>)</a></li>
+  <li><a href="#step-5-bootstrap-with-model-error-r-chunk-dir-estimate-meas-bootstrap-moderr" id="toc-step-5-bootstrap-with-model-error-r-chunk-dir-estimate-meas-bootstrap-moderr" class="nav-link" data-scroll-target="#step-5-bootstrap-with-model-error-r-chunk-dir-estimate-meas-bootstrap-moderr">Step 5 – Bootstrap with model error (R chunk <code>dir-estimate-meas-bootstrap-moderr</code>)</a></li>
+  <li><a href="#step-6-weibull-refit-and-tables-r-chunk-wblfit" id="toc-step-6-weibull-refit-and-tables-r-chunk-wblfit" class="nav-link" data-scroll-target="#step-6-weibull-refit-and-tables-r-chunk-wblfit">Step 6 – Weibull refit and tables (R chunk <code>wblfit</code>)</a></li>
+  <li><a href="#step-7-bootstrap-of-the-scale-estimate-only-r-chunk-bootstrap-the-scale-estimates-only" id="toc-step-7-bootstrap-of-the-scale-estimate-only-r-chunk-bootstrap-the-scale-estimates-only" class="nav-link" data-scroll-target="#step-7-bootstrap-of-the-scale-estimate-only-r-chunk-bootstrap-the-scale-estimates-only">Step 7 – Bootstrap of the scale estimate only (R chunk <em>Bootstrap the scale estimates only</em>)</a></li>
   </ul>
 </nav>
     </div>
@@ -200,7 +200,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">5. Statistiek van de hoogwaterstand, Texel Noordzee</h1>
+<h1 class="title">5. Statistics of the high water level, Texel Noordzee</h1>
 </div>
 
 
@@ -217,35 +217,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Python-versie van het R-script <strong><code>statistics-wl10-omni-texeln-impr.Rmd</code></strong> (KNMI, februari 2026).</p>
-<p>Omnidirectionele herhalingstijdwaarden van de hoogwaterstand voor Texel Noordzee (steunpunt Eierlandse Gat, duinen), inclusief de tabellen:</p>
+<p>Python version of the R script <strong><code>statistics-wl10-omni-texeln-impr.Rmd</code></strong> (KNMI, February 2026).</p>
+<p>Omnidirectional return values of the high water level for Texel Noordzee (base point Eierlandse Gat, dunes), including the tables:</p>
 <ol type="1">
-<li>vormparameter uit SEAS5-DCSM5 (roosterpunt p315);</li>
-<li>locatie en schaal uit de metingen (<code>texno1.csv</code> t/m <code>texno4.csv</code>), met de schaal gecorrigeerd met 1,15 / schaalfactor;</li>
-<li>onzekerheid uit een bootstrap van de meetjaren, met modelfout;</li>
-<li>Weibull-refit en tabellen (alleen omni);</li>
-<li>een bootstrap van alleen de schaalschatting.</li>
+<li>shape parameter from SEAS5-DCSM5 (grid point p315);</li>
+<li>location and scale from the measurements (<code>texno1.csv</code> to <code>texno4.csv</code>), with the scale corrected by 1.15 / scale factor;</li>
+<li>uncertainty from a bootstrap of the measurement years, with model error;</li>
+<li>Weibull refit and tables (omni only);</li>
+<li>a bootstrap of the scale estimate only.</li>
 </ol>
-<p><strong>Gebruik:</strong> controleer de instellingen hieronder en voer daarna alle cellen uit. Dit notebook heeft de andere notebooks niet nodig.</p>
-<p><strong>Dezelfde resultaten als R:</strong> de toevalsgetallen worden precies zo getrokken als in R (<code>set.seed(379233)</code>), dus met dezelfde <code>nb</code> zijn de resultaten gelijk aan die van het R-script.</p>
-<p>Volgend notebook: <code>6_production_wl.ipynb</code>.</p>
-<section id="instellingen" class="level2">
-<h2 class="anchored" data-anchor-id="instellingen">Instellingen</h2>
-<p>De standaardwaarden van de mappen en van <code>nb</code> staan in <code>kuststatistiek/settings.py</code>.</p>
+<p><strong>Usage:</strong> check the settings below and then run all cells. This notebook does not need the other notebooks.</p>
+<p><strong>Same results as R:</strong> the random numbers are drawn exactly as in R (<code>set.seed(379233)</code>), so with the same <code>nb</code> the results are equal to those of the R script.</p>
+<p>Next notebook: <code>6_production_wl.ipynb</code>.</p>
+<section id="settings" class="level2">
+<h2 class="anchored" data-anchor-id="settings">Settings</h2>
+<p>The default values of the folders and of <code>nb</code> are in <code>kuststatistiek/settings.py</code>.</p>
 <div id="2" class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek <span class="im">import</span> settings</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>input_path <span class="op">=</span> settings.DATA_PATH  <span class="co"># map met de aangeleverde invoerdata</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>output_path <span class="op">=</span> settings.OUTPUT_PATH  <span class="co"># map voor de resultaten</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>nb <span class="op">=</span> settings.NB  <span class="co"># aantal bootstrap-trekkingen (R: nb &lt;- 100)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>input_path <span class="op">=</span> settings.DATA_PATH  <span class="co"># folder with the supplied input data</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>output_path <span class="op">=</span> settings.OUTPUT_PATH  <span class="co"># folder for the results</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>nb <span class="op">=</span> settings.NB  <span class="co"># number of bootstrap samples (R: nb &lt;- 100)</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># meetbestanden; R gebruikt texno1-4 (texno5.csv, 2017-2024, wordt in het R-script niet gebruikt)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># measurement files; R uses texno1-4 (texno5.csv, 2017-2024, is not used in the R script)</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>texno_files <span class="op">=</span> [<span class="st">"texno1.csv"</span>, <span class="st">"texno2.csv"</span>, <span class="st">"texno3.csv"</span>, <span class="st">"texno4.csv"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="voorbereiding" class="level2">
-<h2 class="anchored" data-anchor-id="voorbereiding">Voorbereiding</h2>
-<p>Vaste waarden uit het R-script en de gebruikte functies.</p>
+<section id="preparation" class="level2">
+<h2 class="anchored" data-anchor-id="preparation">Preparation</h2>
+<p>Fixed values from the R script and the functions used.</p>
 <div id="4" class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -258,36 +258,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek.production <span class="im">import</span> weibull_refit_wl_omni</span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek.rutils <span class="im">import</span> save_pkl, r_apply_sd, r_sd, write_r_csv</span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>MODELSTD <span class="op">=</span> <span class="fl">0.1</span>  <span class="co"># modelfout in de vormparameter van SEAS5</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>THETA0SD <span class="op">=</span> <span class="fl">0.027</span>  <span class="co"># schattingsfout in de vormparameter van SEAS5, overgenomen van het nabije Den Helder</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>SLR <span class="op">=</span> <span class="fl">0.003</span> <span class="op">*</span> (<span class="dv">2035</span> <span class="op">-</span> <span class="dv">2017</span>)  <span class="co"># zeespiegelstijging tot 2035 [m]</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>MODELSTD <span class="op">=</span> <span class="fl">0.1</span>  <span class="co"># model error in the SEAS5 shape parameter</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>THETA0SD <span class="op">=</span> <span class="fl">0.027</span>  <span class="co"># estimation error in the SEAS5 shape parameter, taken from nearby Den Helder</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>SLR <span class="op">=</span> <span class="fl">0.003</span> <span class="op">*</span> (<span class="dv">2035</span> <span class="op">-</span> <span class="dv">2017</span>)  <span class="co"># sea level rise up to 2035 [m]</span></span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>SCALE_CORRECTION <span class="op">=</span> <span class="fl">1.15</span></span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>paths <span class="op">=</span> Paths(input_path<span class="op">=</span>input_path, output_path<span class="op">=</span>output_path)</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>WL <span class="op">=</span> wl_settings(nb<span class="op">=</span>nb)  <span class="co"># constanten van het R-script</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>WL <span class="op">=</span> wl_settings(nb<span class="op">=</span>nb)  <span class="co"># constants of the R script</span></span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>station <span class="op">=</span> <span class="st">"texeln"</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> WL.kthresh <span class="op">-</span> <span class="dv">1</span>  <span class="co"># index van de gebruikte drempel (R: kthresh; Python telt vanaf 0)</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> WL.kthresh <span class="op">-</span> <span class="dv">1</span>  <span class="co"># index of the threshold used (R: kthresh; Python counts from 0)</span></span>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>md <span class="op">=</span> WL.metadata(station)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-1-seas5-dcsm5-data-bij-p315-r-chunk-eiseas5" class="level2">
-<h2 class="anchored" data-anchor-id="stap-1-seas5-dcsm5-data-bij-p315-r-chunk-eiseas5">Stap 1 – SEAS5-DCSM5-data bij p315 (R-chunk <code>eiseas5</code>)</h2>
-<p>Uitvoer: <code>texeln_omni.pkl</code></p>
+<section id="step-1-seas5-dcsm5-data-at-p315-r-chunk-eiseas5" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-seas5-dcsm5-data-at-p315-r-chunk-eiseas5">Step 1 – SEAS5-DCSM5 data at p315 (R chunk <code>eiseas5</code>)</h2>
+<p>Output: <code>texeln_omni.pkl</code></p>
 <div id="6" class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>wl <span class="op">=</span> pyreadr.read_r(paths.input_path <span class="op">/</span> <span class="st">"SEAS5_hwloc_230.RData"</span>)[<span class="st">"hw"</span>][<span class="st">"hw"</span>].to_numpy()</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="bu">len</span>(wl)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>save_pkl(paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_omni.pkl"</span>), wl<span class="op">=</span>wl, N<span class="op">=</span>N)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-2-metingen-r-chunk-eimeas" class="level2">
-<h2 class="anchored" data-anchor-id="stap-2-metingen-r-chunk-eimeas">Stap 2 – Metingen (R-chunk <code>eimeas</code>)</h2>
-<p>Hoogwaterstanden uit de texno-bestanden (zonder trendcorrectie), plus een heel klein toevalsgetal zoals in R.</p>
-<p>Uitvoer: <code>texeln_omni_meas_pot.pkl</code></p>
+<section id="step-2-measurements-r-chunk-eimeas" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-measurements-r-chunk-eimeas">Step 2 – Measurements (R chunk <code>eimeas</code>)</h2>
+<p>High water levels from the texno files (without trend correction), plus a very small random number as in R.</p>
+<p>Output: <code>texeln_omni_meas_pot.pkl</code></p>
 <div id="8" class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> read_wlmeastexeln(paths.input_path, texno_files)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>dtm <span class="op">=</span> a[<span class="st">"t"</span>]</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>Nm <span class="op">=</span> <span class="bu">len</span>(a[<span class="st">"wspeed"</span>])</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># toevalsgetallen van R voor deze stap en voor stap 3, 5 en 7 (begint zelf met set.seed(379233))</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># R's random numbers for this step and for steps 3, 5 and 7 (starts with set.seed(379233) itself)</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>streams <span class="op">=</span> texel_random_streams(TEXEL_SEED, Nm, <span class="bu">len</span>(pd.unique(dtm.year)), nb)</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>wlm <span class="op">=</span> a[<span class="st">"wspeed"</span>] <span class="op">+</span> (streams[<span class="st">"eimeas"</span>].runif(Nm) <span class="op">-</span> <span class="fl">0.5</span>) <span class="op">*</span> <span class="fl">0.0001</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>save_pkl(</span>
@@ -297,16 +297,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    Nm<span class="op">=</span>Nm,</span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    hwtrend<span class="op">=</span>a[<span class="st">"hwtrend"</span>],</span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>Nm<span class="sc">}</span><span class="ss"> hoogwaters, van </span><span class="sc">{</span>dtm<span class="sc">.</span><span class="bu">min</span>()<span class="sc">}</span><span class="ss"> tot </span><span class="sc">{</span>dtm<span class="sc">.</span><span class="bu">max</span>()<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>Nm<span class="sc">}</span><span class="ss"> high waters, from </span><span class="sc">{</span>dtm<span class="sc">.</span><span class="bu">min</span>()<span class="sc">}</span><span class="ss"> to </span><span class="sc">{</span>dtm<span class="sc">.</span><span class="bu">max</span>()<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-3-gw-staart-uit-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" class="level2">
-<h2 class="anchored" data-anchor-id="stap-3-gw-staart-uit-seas5-dcsm5-r-chunk-dir-es-seas5dcms5">Stap 3 – GW-staart uit SEAS5-DCSM5 (R-chunk <code>dir-es-seas5dcms5</code>)</h2>
-<p>Fit de GW-staart aan de SEAS5-DCSM5-data en trek <code>nb</code> waarden van de vormparameter (normale verdeling met standaardafwijking <code>THETA0SD</code>) voor de bootstrap.</p>
-<p>Uitvoer: <code>texeln_stats_omni_boot.pkl</code></p>
+<section id="step-3-gw-tail-from-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-gw-tail-from-seas5-dcsm5-r-chunk-dir-es-seas5dcms5">Step 3 – GW tail from SEAS5-DCSM5 (R chunk <code>dir-es-seas5dcms5</code>)</h2>
+<p>Fit the GW tail to the SEAS5-DCSM5 data and draw <code>nb</code> values of the shape parameter (normal distribution with standard deviation <code>THETA0SD</code>) for the bootstrap.</p>
+<p>Output: <code>texeln_stats_omni_boot.pkl</code></p>
 <div id="10" class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>l0 <span class="op">=</span> np.ceil(N <span class="op">*</span> WL.pthreshold).astype(np.int64)  <span class="co"># aantal waarden boven elke drempel</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="op">-</span>np.sort(<span class="op">-</span>wl)  <span class="co"># gesorteerd van hoog naar laag</span></span>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>l0 <span class="op">=</span> np.ceil(N <span class="op">*</span> WL.pthreshold).astype(np.int64)  <span class="co"># number of values above each threshold</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> <span class="op">-</span>np.sort(<span class="op">-</span>wl)  <span class="co"># sorted from high to low</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>esGW <span class="op">=</span> FitGW_iHilli(</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    X[: <span class="bu">int</span>(l0.<span class="bu">max</span>()) <span class="op">+</span> <span class="dv">20</span>], p<span class="op">=</span>WL.p, N<span class="op">=</span>N, r11<span class="op">=</span><span class="dv">1</span>, l0<span class="op">=</span>l0, sigma<span class="op">=</span>np.inf, metadata<span class="op">=</span>md</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>)</span>
@@ -316,10 +316,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>save_pkl(paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_omni_boot.pkl"</span>), esGW<span class="op">=</span>esGW, theta0bs<span class="op">=</span>theta0bs)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-4-gw-staart-uit-de-metingen-r-chunk-omni-estimates-meas" class="level2">
-<h2 class="anchored" data-anchor-id="stap-4-gw-staart-uit-de-metingen-r-chunk-omni-estimates-meas">Stap 4 – GW-staart uit de metingen (R-chunk <code>omni-estimates-meas</code>)</h2>
-<p>Fit de GW-staart aan de metingen met de vormparameter van SEAS5-DCSM5. Daarna wordt de schaal gecorrigeerd met 1,15 / schaalfactor (schaalfactor = schaal uit de metingen / schaal uit SEAS5-DCSM5), in lijn met de hoofdstations.</p>
-<p>Uitvoer: <code>texeln_stats_omni_meas.pkl</code>, <code>texeln_stats_omni_meas0.pkl</code>, <code>texeln_scalefactors.csv</code></p>
+<section id="step-4-gw-tail-from-the-measurements-r-chunk-omni-estimates-meas" class="level2">
+<h2 class="anchored" data-anchor-id="step-4-gw-tail-from-the-measurements-r-chunk-omni-estimates-meas">Step 4 – GW tail from the measurements (R chunk <code>omni-estimates-meas</code>)</h2>
+<p>Fit the GW tail to the measurements with the shape parameter of SEAS5-DCSM5. Then the scale is corrected by 1.15 / scale factor (scale factor = scale from the measurements / scale from SEAS5-DCSM5), in line with the main stations.</p>
+<p>Output: <code>texeln_stats_omni_meas.pkl</code>, <code>texeln_stats_omni_meas0.pkl</code>, <code>texeln_scalefactors.csv</code></p>
 <div id="12" class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>l0m <span class="op">=</span> np.maximum(<span class="dv">3</span>, np.<span class="bu">round</span>(Nm <span class="op">*</span> WL.pthreshold)).astype(np.int64)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>wlms <span class="op">=</span> <span class="op">-</span>np.sort(<span class="op">-</span>wlm)</span>
@@ -340,7 +340,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> corrected_q(es, p_out):</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Kwantielen van GW-fit `es` bij kansen p_out, met de schaal gecorrigeerd met 1,15/schaalfactor."""</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Quantiles of GW fit `es` at probabilities p_out, with the scale corrected by 1.15/scalefactor."""</span></span>
 <span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> es[<span class="st">"k"</span>][k] <span class="op">/</span> es[<span class="st">"N"</span>]</span>
 <span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> qGWdisp(</span>
 <span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>        p_out,</span>
@@ -380,25 +380,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a>    ],</span>
 <span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"station"</span>, <span class="st">"length"</span>, <span class="st">"start"</span>, <span class="st">"stop"</span>, <span class="st">"scale factor"</span>],</span>
 <span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"schaalfactor: </span><span class="sc">{</span>scalefactor<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"scale factor: </span><span class="sc">{</span>scalefactor<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-5-bootstrap-met-modelfout-r-chunk-dir-estimate-meas-bootstrap-moderr" class="level2">
-<h2 class="anchored" data-anchor-id="stap-5-bootstrap-met-modelfout-r-chunk-dir-estimate-meas-bootstrap-moderr">Stap 5 – Bootstrap met modelfout (R-chunk <code>dir-estimate-meas-bootstrap-moderr</code>)</h2>
-<p>Trek <code>nb</code> bootstrap-steekproeven van de meetjaren. Voor elke steekproef is de vormparameter de waarde die in stap 3 is getrokken plus een toevallige modelfout (<code>MODELSTD</code>), en wordt de GW-staart opnieuw gefit.</p>
-<p>Uitvoer: <code>texeln_stats_omni_meas2.pkl</code></p>
+<section id="step-5-bootstrap-with-model-error-r-chunk-dir-estimate-meas-bootstrap-moderr" class="level2">
+<h2 class="anchored" data-anchor-id="step-5-bootstrap-with-model-error-r-chunk-dir-estimate-meas-bootstrap-moderr">Step 5 – Bootstrap with model error (R chunk <code>dir-estimate-meas-bootstrap-moderr</code>)</h2>
+<p>Draw <code>nb</code> bootstrap samples of the measurement years. For each sample, the shape parameter is the value drawn in step 3 plus a random model error (<code>MODELSTD</code>), and the GW tail is fitted again.</p>
+<p>Output: <code>texeln_stats_omni_meas2.pkl</code></p>
 <div id="14" class="cell">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>yr <span class="op">=</span> dtm.year.to_numpy()</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>yrm <span class="op">=</span> pd.unique(yr)  <span class="co"># de meetjaren</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>yrm <span class="op">=</span> pd.unique(yr)  <span class="co"># the measurement years</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> streams[<span class="st">"bootstrap"</span>]</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>yrmbs <span class="op">=</span> (</span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    rng.sample(yrm, nb <span class="op">*</span> <span class="bu">len</span>(yrm)).reshape(nb, <span class="bu">len</span>(yrm)).T</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># herbemonsterde jaren, één kolom per steekproef</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># resampled years, one column per sample</span></span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>qmbs <span class="op">=</span> np.full((<span class="bu">len</span>(WL.freq), nb), np.nan)</span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ib <span class="kw">in</span> <span class="bu">range</span>(nb):</span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    wlmbs <span class="op">=</span> wlm[</span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        collect(yr, yrmbs[:, ib]) <span class="op">-</span> <span class="dv">1</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    ]  <span class="co"># de hoogwaters van de herbemonsterde jaren</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    ]  <span class="co"># the high waters of the resampled years</span></span>
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    theta00bs <span class="op">=</span> theta0bs[ib] <span class="op">+</span> MODELSTD <span class="op">*</span> rng.rnorm(<span class="dv">1</span>)[<span class="dv">0</span>]</span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    Xb <span class="op">=</span> <span class="op">-</span>np.sort(<span class="op">-</span>wlmbs)</span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    es <span class="op">=</span> FitGW_iHilli(</span>
@@ -412,7 +412,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>        metadata<span class="op">=</span>md,</span>
 <span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    qmbs[:, ib] <span class="op">=</span> corrected_q(es, WL.freq <span class="op">/</span> WL.factor)[<span class="st">"quantile"</span>]</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>qmsd <span class="op">=</span> r_apply_sd(qmbs, <span class="dv">1</span>)  <span class="co"># standaardafwijking per herhalingstijd</span></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>qmsd <span class="op">=</span> r_apply_sd(qmbs, <span class="dv">1</span>)  <span class="co"># standard deviation per return period</span></span>
 <span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>save_pkl(</span>
 <span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_omni_meas2.pkl"</span>),</span>
 <span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    mum<span class="op">=</span>mum,</span>
@@ -423,16 +423,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-6-weibull-refit-en-tabellen-r-chunk-wblfit" class="level2">
-<h2 class="anchored" data-anchor-id="stap-6-weibull-refit-en-tabellen-r-chunk-wblfit">Stap 6 – Weibull-refit en tabellen (R-chunk <code>wblfit</code>)</h2>
-<p>Uitvoer: de tabellen van Texel Noordzee (<code>texeln_2035_wl_...csv</code>)</p>
+<section id="step-6-weibull-refit-and-tables-r-chunk-wblfit" class="level2">
+<h2 class="anchored" data-anchor-id="step-6-weibull-refit-and-tables-r-chunk-wblfit">Step 6 – Weibull refit and tables (R chunk <code>wblfit</code>)</h2>
+<p>Output: the tables of Texel Noordzee (<code>texeln_2035_wl_...csv</code>)</p>
 <div id="16" class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>weibull_refit_wl_omni(station, mum0, qmum, qmsd, WL.freq, ProductionBins(), paths, SLR)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-7-bootstrap-van-alleen-de-schaalschatting-r-chunk-bootstrap-the-scale-estimates-only" class="level2">
-<h2 class="anchored" data-anchor-id="stap-7-bootstrap-van-alleen-de-schaalschatting-r-chunk-bootstrap-the-scale-estimates-only">Stap 7 – Bootstrap van alleen de schaalschatting (R-chunk <em>Bootstrap the scale estimates only</em>)</h2>
-<p>Dezelfde herbemonstering van jaren, met de vormparameter vast op de schatting uit SEAS5-DCSM5. Geeft de standaardafwijking van de schaalschatting (<code>scalesd</code>), die wordt toegevoegd aan <code>texeln_stats_omni_meas2.pkl</code>.</p>
+<section id="step-7-bootstrap-of-the-scale-estimate-only-r-chunk-bootstrap-the-scale-estimates-only" class="level2">
+<h2 class="anchored" data-anchor-id="step-7-bootstrap-of-the-scale-estimate-only-r-chunk-bootstrap-the-scale-estimates-only">Step 7 – Bootstrap of the scale estimate only (R chunk <em>Bootstrap the scale estimates only</em>)</h2>
+<p>The same resampling of years, with the shape parameter fixed at the estimate from SEAS5-DCSM5. Gives the standard deviation of the scale estimate (<code>scalesd</code>), which is added to <code>texeln_stats_omni_meas2.pkl</code>.</p>
 <div id="18" class="cell">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>yrmbs <span class="op">=</span> streams[<span class="st">"scale_bootstrap"</span>].sample(yrm, nb <span class="op">*</span> <span class="bu">len</span>(yrm)).reshape(nb, <span class="bu">len</span>(yrm)).T</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>scalebs <span class="op">=</span> np.full(nb, np.nan)</span>
@@ -459,7 +459,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    qmsd<span class="op">=</span>qmsd,</span>
 <span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>    scalesd<span class="op">=</span>r_sd(scalebs),</span>
 <span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"standaardafwijking van de schaal: </span><span class="sc">{</span>r_sd(scalebs)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"standard deviation of the scale: </span><span class="sc">{</span>r_sd(scalebs)<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 

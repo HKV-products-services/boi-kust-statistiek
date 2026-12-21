@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3. Statistiek van de hoogwaterstand, hoofdstations – kuststatistiek</title>
+<title>3. Statistics of the high water level, main stations – kuststatistiek</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -183,18 +183,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instellingen" id="toc-instellingen" class="nav-link active" data-scroll-target="#instellingen">Instellingen</a></li>
-  <li><a href="#voorbereiding" id="toc-voorbereiding" class="nav-link" data-scroll-target="#voorbereiding">Voorbereiding</a></li>
-  <li><a href="#toevalsgetallen-van-r-per-station" id="toc-toevalsgetallen-van-r-per-station" class="nav-link" data-scroll-target="#toevalsgetallen-van-r-per-station">Toevalsgetallen van R per station</a></li>
-  <li><a href="#stap-1-gemeten-hoogwaterstanden-r-chunk-eimeas" id="toc-stap-1-gemeten-hoogwaterstanden-r-chunk-eimeas" class="nav-link" data-scroll-target="#stap-1-gemeten-hoogwaterstanden-r-chunk-eimeas">Stap 1 – Gemeten hoogwaterstanden (R-chunk <code>eimeas</code>)</a></li>
-  <li><a href="#stap-2-hoogwaterstanden-koppelen-aan-de-gemeten-windrichting-r-chunk-dir-estimate-meas2" id="toc-stap-2-hoogwaterstanden-koppelen-aan-de-gemeten-windrichting-r-chunk-dir-estimate-meas2" class="nav-link" data-scroll-target="#stap-2-hoogwaterstanden-koppelen-aan-de-gemeten-windrichting-r-chunk-dir-estimate-meas2">Stap 2 – Hoogwaterstanden koppelen aan de gemeten windrichting (R-chunk <code>dir-estimate-meas2</code>)</a></li>
-  <li><a href="#stap-3-gw-staarten-uit-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" id="toc-stap-3-gw-staarten-uit-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" class="nav-link" data-scroll-target="#stap-3-gw-staarten-uit-seas5-dcsm5-r-chunk-dir-es-seas5dcms5">Stap 3 – GW-staarten uit SEAS5-DCSM5 (R-chunk <code>dir-es-seas5dcms5</code>)</a></li>
-  <li><a href="#stap-4-bootstrap-van-seas5-dcsm5-r-chunk-dir-estimate-bootstrap" id="toc-stap-4-bootstrap-van-seas5-dcsm5-r-chunk-dir-estimate-bootstrap" class="nav-link" data-scroll-target="#stap-4-bootstrap-van-seas5-dcsm5-r-chunk-dir-estimate-bootstrap">Stap 4 – Bootstrap van SEAS5-DCSM5 (R-chunk <code>dir-estimate-bootstrap</code>)</a></li>
-  <li><a href="#stap-5-gw-staarten-uit-de-metingen-r-chunk-omni-estimates-meas" id="toc-stap-5-gw-staarten-uit-de-metingen-r-chunk-omni-estimates-meas" class="nav-link" data-scroll-target="#stap-5-gw-staarten-uit-de-metingen-r-chunk-omni-estimates-meas">Stap 5 – GW-staarten uit de metingen (R-chunk <code>omni-estimates-meas</code>)</a></li>
-  <li><a href="#stap-6-bootstrap-van-de-metingen-r-chunk-dir-estimate-meas-bootstrap" id="toc-stap-6-bootstrap-van-de-metingen-r-chunk-dir-estimate-meas-bootstrap" class="nav-link" data-scroll-target="#stap-6-bootstrap-van-de-metingen-r-chunk-dir-estimate-meas-bootstrap">Stap 6 – Bootstrap van de metingen (R-chunk <code>dir-estimate-meas-bootstrap</code>)</a></li>
-  <li><a href="#stap-7-bootstrap-met-modelfout-r-chunk-dir-estimate-meas-bootstrap-moderr" id="toc-stap-7-bootstrap-met-modelfout-r-chunk-dir-estimate-meas-bootstrap-moderr" class="nav-link" data-scroll-target="#stap-7-bootstrap-met-modelfout-r-chunk-dir-estimate-meas-bootstrap-moderr">Stap 7 – Bootstrap met modelfout (R-chunk <code>dir-estimate-meas-bootstrap-moderr</code>)</a></li>
-  <li><a href="#stap-8-richtingsafhankelijkheid-gladstrijken-r-chunk-combine" id="toc-stap-8-richtingsafhankelijkheid-gladstrijken-r-chunk-combine" class="nav-link" data-scroll-target="#stap-8-richtingsafhankelijkheid-gladstrijken-r-chunk-combine">Stap 8 – Richtingsafhankelijkheid gladstrijken (R-chunk <code>combine</code>)</a></li>
-  <li><a href="#figuur-controle" id="toc-figuur-controle" class="nav-link" data-scroll-target="#figuur-controle">Figuur (controle)</a></li>
+  <li><a href="#settings" id="toc-settings" class="nav-link active" data-scroll-target="#settings">Settings</a></li>
+  <li><a href="#preparation" id="toc-preparation" class="nav-link" data-scroll-target="#preparation">Preparation</a></li>
+  <li><a href="#rs-random-numbers-per-station" id="toc-rs-random-numbers-per-station" class="nav-link" data-scroll-target="#rs-random-numbers-per-station">R’s random numbers per station</a></li>
+  <li><a href="#step-1-measured-high-water-levels-r-chunk-eimeas" id="toc-step-1-measured-high-water-levels-r-chunk-eimeas" class="nav-link" data-scroll-target="#step-1-measured-high-water-levels-r-chunk-eimeas">Step 1 – Measured high water levels (R chunk <code>eimeas</code>)</a></li>
+  <li><a href="#step-2-link-the-high-water-levels-to-the-measured-wind-direction-r-chunk-dir-estimate-meas2" id="toc-step-2-link-the-high-water-levels-to-the-measured-wind-direction-r-chunk-dir-estimate-meas2" class="nav-link" data-scroll-target="#step-2-link-the-high-water-levels-to-the-measured-wind-direction-r-chunk-dir-estimate-meas2">Step 2 – Link the high water levels to the measured wind direction (R chunk <code>dir-estimate-meas2</code>)</a></li>
+  <li><a href="#step-3-gw-tails-from-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" id="toc-step-3-gw-tails-from-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" class="nav-link" data-scroll-target="#step-3-gw-tails-from-seas5-dcsm5-r-chunk-dir-es-seas5dcms5">Step 3 – GW tails from SEAS5-DCSM5 (R chunk <code>dir-es-seas5dcms5</code>)</a></li>
+  <li><a href="#step-4-bootstrap-of-seas5-dcsm5-r-chunk-dir-estimate-bootstrap" id="toc-step-4-bootstrap-of-seas5-dcsm5-r-chunk-dir-estimate-bootstrap" class="nav-link" data-scroll-target="#step-4-bootstrap-of-seas5-dcsm5-r-chunk-dir-estimate-bootstrap">Step 4 – Bootstrap of SEAS5-DCSM5 (R chunk <code>dir-estimate-bootstrap</code>)</a></li>
+  <li><a href="#step-5-gw-tails-from-the-measurements-r-chunk-omni-estimates-meas" id="toc-step-5-gw-tails-from-the-measurements-r-chunk-omni-estimates-meas" class="nav-link" data-scroll-target="#step-5-gw-tails-from-the-measurements-r-chunk-omni-estimates-meas">Step 5 – GW tails from the measurements (R chunk <code>omni-estimates-meas</code>)</a></li>
+  <li><a href="#step-6-bootstrap-of-the-measurements-r-chunk-dir-estimate-meas-bootstrap" id="toc-step-6-bootstrap-of-the-measurements-r-chunk-dir-estimate-meas-bootstrap" class="nav-link" data-scroll-target="#step-6-bootstrap-of-the-measurements-r-chunk-dir-estimate-meas-bootstrap">Step 6 – Bootstrap of the measurements (R chunk <code>dir-estimate-meas-bootstrap</code>)</a></li>
+  <li><a href="#step-7-bootstrap-with-model-error-r-chunk-dir-estimate-meas-bootstrap-moderr" id="toc-step-7-bootstrap-with-model-error-r-chunk-dir-estimate-meas-bootstrap-moderr" class="nav-link" data-scroll-target="#step-7-bootstrap-with-model-error-r-chunk-dir-estimate-meas-bootstrap-moderr">Step 7 – Bootstrap with model error (R chunk <code>dir-estimate-meas-bootstrap-moderr</code>)</a></li>
+  <li><a href="#step-8-smooth-the-directional-dependence-r-chunk-combine" id="toc-step-8-smooth-the-directional-dependence-r-chunk-combine" class="nav-link" data-scroll-target="#step-8-smooth-the-directional-dependence-r-chunk-combine">Step 8 – Smooth the directional dependence (R chunk <code>combine</code>)</a></li>
+  <li><a href="#figure-check" id="toc-figure-check" class="nav-link" data-scroll-target="#figure-check">Figure (check)</a></li>
   </ul>
 </nav>
     </div>
@@ -203,7 +203,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">3. Statistiek van de hoogwaterstand, hoofdstations</h1>
+<h1 class="title">3. Statistics of the high water level, main stations</h1>
 </div>
 
 
@@ -220,31 +220,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Python-versie van het R-script <strong><code>statistics-wl10-impr.Rmd</code></strong> (KNMI, versie februari 2026).</p>
-<p>Dit notebook schat herhalingstijdwaarden (return values) van de hoogwaterstand, omnidirectioneel en per windrichtingssector, voor Vlissingen, Hoek van Holland, IJmuiden, Den Helder, Harlingen, Delfzijl en Hansweert:</p>
+<p>Python version of the R script <strong><code>statistics-wl10-impr.Rmd</code></strong> (KNMI, version February 2026).</p>
+<p>This notebook estimates return values of the high water level, omnidirectional and per wind direction sector, for Vlissingen, Hoek van Holland, IJmuiden, Den Helder, Harlingen, Delfzijl and Hansweert:</p>
 <ol type="1">
-<li>inlezen van de gemeten hoogwaterstanden (gecorrigeerd voor de trend) en koppelen aan de gemeten windrichting;</li>
-<li>fitten van Generalised Weibull-staarten (GW) aan de modeldata van SEAS5-DCSM5, en schatten van de onzekerheid van de vormparameter met een bootstrap;</li>
-<li>fitten van GW-staarten aan de metingen, met de vormparameter uit SEAS5-DCSM5;</li>
-<li>schatten van de onzekerheid met een bootstrap van de meetjaren, zonder en met modelfout;</li>
-<li>gladstrijken van de richtingsafhankelijkheid. Het resultaat (<code>meas3</code>) wordt gebruikt voor de tabellen in <code>6_production_wl.ipynb</code>.</li>
+<li>read the measured high water levels (corrected for the trend) and link them to the measured wind direction;</li>
+<li>fit Generalised Weibull (GW) tails to the SEAS5-DCSM5 model data, and estimate the uncertainty of the shape parameter with a bootstrap;</li>
+<li>fit GW tails to the measurements, with the shape parameter from SEAS5-DCSM5;</li>
+<li>estimate the uncertainty with a bootstrap of the measurement years, without and with model error;</li>
+<li>smooth the directional dependence. The result (<code>meas3</code>) is used for the tables in <code>6_production_wl.ipynb</code>.</li>
 </ol>
-<p>De resultaten worden als <code>.pkl</code>-bestanden in <code>output_path</code> geschreven, met dezelfde namen en variabelen als de <code>.RData</code>-bestanden van het R-script.</p>
-<p>Elk station krijgt precies de toevalsgetallen die het in de R-run krijgt (<code>set.seed(342911)</code>, alle stations in de volgorde van R). Daarom geeft dit notebook dezelfde resultaten als het R-script, inclusief de bootstrap-trekkingen, ook als je maar één station of de stations in een andere volgorde doorrekent. Voorwaarde: <code>nb</code> en <code>r_stations</code> zijn gelijk aan die van de R-run.</p>
-<p>Rekentijd: ongeveer 1 minuut per bootstrap-trekking per station voor de bootstrap van SEAS5-DCSM5.</p>
-<p>Volgend notebook: <code>4_statistics_wl_others.ipynb</code>.</p>
-<section id="instellingen" class="level2">
-<h2 class="anchored" data-anchor-id="instellingen">Instellingen</h2>
-<p>Pas deze zo nodig aan. In <code>stations</code> mag je elke selectie van stations zetten, in elke volgorde. <code>r_stations</code> is de stationslijst van de R-run: daaruit volgen de toevalsgetallen, dus die pas je normaal niet aan. De standaardwaarden van de mappen, van <code>nb</code> en van <code>r_stations</code> staan in <code>kuststatistiek/settings.py</code>.</p>
+<p>The results are written as <code>.pkl</code> files to <code>output_path</code>, with the same names and variables as the <code>.RData</code> files of the R script.</p>
+<p>Each station gets exactly the random numbers it gets in the R run (<code>set.seed(342911)</code>, all stations in the R order). This notebook therefore gives the same results as the R script, bootstrap samples included, also if you run only one station or the stations in a different order. Condition: <code>nb</code> and <code>r_stations</code> are equal to those of the R run.</p>
+<p>Run time: about 1 minute per bootstrap sample per station for the bootstrap of SEAS5-DCSM5.</p>
+<p>Next notebook: <code>4_statistics_wl_others.ipynb</code>.</p>
+<section id="settings" class="level2">
+<h2 class="anchored" data-anchor-id="settings">Settings</h2>
+<p>Change these if needed. <code>stations</code> can be any selection of stations, in any order. <code>r_stations</code> is the station list of the R run: it determines the random numbers, so normally you do not change it. The default values of the folders, of <code>nb</code> and of <code>r_stations</code> are in <code>kuststatistiek/settings.py</code>.</p>
 <div id="2" class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek <span class="im">import</span> settings</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>input_path <span class="op">=</span> settings.DATA_PATH  <span class="co"># map met de aangeleverde invoerdata</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>output_path <span class="op">=</span> settings.OUTPUT_PATH  <span class="co"># map voor de resultaten</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>nb <span class="op">=</span> settings.NB  <span class="co"># aantal bootstrap-trekkingen (R: nb &lt;- 100)</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>r_stations <span class="op">=</span> settings.WL_STATIONS  <span class="co"># stationslijst van de R-run, in de volgorde van R</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>input_path <span class="op">=</span> settings.DATA_PATH  <span class="co"># folder with the supplied input data</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>output_path <span class="op">=</span> settings.OUTPUT_PATH  <span class="co"># folder for the results</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>nb <span class="op">=</span> settings.NB  <span class="co"># number of bootstrap samples (R: nb &lt;- 100)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>r_stations <span class="op">=</span> settings.WL_STATIONS  <span class="co"># station list of the R run, in the R order</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># stations die je wilt doorrekenen (bijvoorbeeld alleen ["hoekvanh"])</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># stations to run (for example only ["hoekvanh"])</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>stations <span class="op">=</span> [</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"vlissing"</span>,</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"hoekvanh"</span>,</span>
@@ -256,9 +256,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="voorbereiding" class="level2">
-<h2 class="anchored" data-anchor-id="voorbereiding">Voorbereiding</h2>
-<p>Laad de functies en de vaste instellingen van het R-script. <code>RRandom</code> is een kopie van de toevalsgenerator van R, zodat de toevalsgetallen precies die van R zijn.</p>
+<section id="preparation" class="level2">
+<h2 class="anchored" data-anchor-id="preparation">Preparation</h2>
+<p>Load the functions and the fixed settings of the R script. <code>RRandom</code> is a copy of R’s random number generator, so the random numbers are exactly those of R.</p>
 <div id="4" class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek.settings <span class="im">import</span> (</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    Paths,</span>
@@ -288,14 +288,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> station <span class="kw">not</span> <span class="kw">in</span> r_stations:</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"station </span><span class="sc">{</span>station<span class="sc">}</span><span class="ss"> staat niet in r_stations"</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"station </span><span class="sc">{</span>station<span class="sc">}</span><span class="ss"> is not in r_stations"</span>)</span>
 <span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>paths <span class="op">=</span> Paths(input_path<span class="op">=</span>input_path, output_path<span class="op">=</span>output_path)</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>WL <span class="op">=</span> wl_settings(nb<span class="op">=</span>nb)  <span class="co"># constanten van het R-script (chunk 'fixed')</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>WL <span class="op">=</span> wl_settings(nb<span class="op">=</span>nb)  <span class="co"># constants of the R script (chunk 'fixed')</span></span>
 <span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> Bins()  <span class="co"># richtingssectoren</span></span>
 <span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>windstation <span class="op">=</span> <span class="bu">dict</span>(</span>
 <span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="bu">zip</span>(WL_STATIONS, WL_WINDSTATIONS)</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># KNMI-windstation dat bij elk getijstation hoort</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># KNMI wind station that belongs to each tide gauge</span></span>
 <span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>save_pkl(</span>
 <span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    paths.out(<span class="st">"statistics-wl10settings.pkl"</span>),</span>
@@ -313,19 +313,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="toevalsgetallen-van-r-per-station" class="level2">
-<h2 class="anchored" data-anchor-id="toevalsgetallen-van-r-per-station">Toevalsgetallen van R per station</h2>
-<p>In R komen alle toevalsgetallen uit één reeks, die stap na stap en binnen een stap station na station wordt gebruikt. Hier wordt die reeks voor alle stations van <code>r_stations</code> nagespeeld (alleen het trekken, zonder fits; dit duurt ongeveer een halve minuut). Voor elk station en elke stap wordt bewaard waar de reeks van dat station begint. Zo krijgt elk station precies de toevalsgetallen van de R-run, welke stations je ook doorrekent.</p>
+<section id="rs-random-numbers-per-station" class="level2">
+<h2 class="anchored" data-anchor-id="rs-random-numbers-per-station">R’s random numbers per station</h2>
+<p>In R, all random numbers come from one stream, which is used step after step and, within a step, station after station. Here that stream is replayed for all stations of <code>r_stations</code> (only the drawing, without fits; this takes about half a minute). For each station and each step, the position where the stream of that station starts is stored. This way, each station gets exactly the random numbers of the R run, whichever stations you run.</p>
 <div id="6" class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>streams <span class="op">=</span> wl_random_streams(</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    WL.seed, r_stations, nb, paths.input_path</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># begint zelf met set.seed(342911)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># starts with set.seed(342911) itself</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-1-gemeten-hoogwaterstanden-r-chunk-eimeas" class="level2">
-<h2 class="anchored" data-anchor-id="stap-1-gemeten-hoogwaterstanden-r-chunk-eimeas">Stap 1 – Gemeten hoogwaterstanden (R-chunk <code>eimeas</code>)</h2>
-<p>Lees de gemeten hoogwaterstanden in, gecorrigeerd voor de (gladde) trend. Net als in R wordt een heel klein toevalsgetal opgeteld, zodat er geen gelijke waarden zijn.</p>
-<p>Uitvoer: <code>&lt;station&gt;_multi_meas.pkl</code></p>
+<section id="step-1-measured-high-water-levels-r-chunk-eimeas" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-measured-high-water-levels-r-chunk-eimeas">Step 1 – Measured high water levels (R chunk <code>eimeas</code>)</h2>
+<p>Read the measured high water levels, corrected for the (smooth) trend. As in R, a very small random number is added, so that there are no equal values.</p>
+<p>Output: <code>&lt;station&gt;_multi_meas.pkl</code></p>
 <div id="8" class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>wl_measdata <span class="op">=</span> {}</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
@@ -338,13 +338,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        wlm<span class="op">=</span>wlm, dtm<span class="op">=</span>a[<span class="st">"t"</span>].to_numpy(), Nm<span class="op">=</span><span class="bu">len</span>(wlm), hwtrend<span class="op">=</span>a[<span class="st">"hwtrend"</span>]</span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    save_pkl(paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_multi_meas.pkl"</span>), <span class="op">**</span>wl_measdata[station])</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">len</span>(wlm)<span class="sc">}</span><span class="ss"> hoogwaters"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">len</span>(wlm)<span class="sc">}</span><span class="ss"> high waters"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-2-hoogwaterstanden-koppelen-aan-de-gemeten-windrichting-r-chunk-dir-estimate-meas2" class="level2">
-<h2 class="anchored" data-anchor-id="stap-2-hoogwaterstanden-koppelen-aan-de-gemeten-windrichting-r-chunk-dir-estimate-meas2">Stap 2 – Hoogwaterstanden koppelen aan de gemeten windrichting (R-chunk <code>dir-estimate-meas2</code>)</h2>
-<p>Bij elk hoogwater wordt de windrichting genomen uit de uurmetingen van een nabijgelegen KNMI-station (vectorgemiddelde van de laatste 3 uur).</p>
-<p>Uitvoer: <code>processed-wl-winddir-&lt;station&gt;.pkl</code></p>
+<section id="step-2-link-the-high-water-levels-to-the-measured-wind-direction-r-chunk-dir-estimate-meas2" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-link-the-high-water-levels-to-the-measured-wind-direction-r-chunk-dir-estimate-meas2">Step 2 – Link the high water levels to the measured wind direction (R chunk <code>dir-estimate-meas2</code>)</h2>
+<p>For each high water, the wind direction is taken from the hourly measurements of a nearby KNMI station (vector mean of the last 3 hours).</p>
+<p>Output: <code>processed-wl-winddir-&lt;station&gt;.pkl</code></p>
 <div id="10" class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>wlwinddir_measdata <span class="op">=</span> {}</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
@@ -359,10 +359,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-3-gw-staarten-uit-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" class="level2">
-<h2 class="anchored" data-anchor-id="stap-3-gw-staarten-uit-seas5-dcsm5-r-chunk-dir-es-seas5dcms5">Stap 3 – GW-staarten uit SEAS5-DCSM5 (R-chunk <code>dir-es-seas5dcms5</code>)</h2>
-<p>Fit de Generalised Weibull-staart aan de hoogwaterstanden van SEAS5-DCSM5, omnidirectioneel en per windrichtingssector.</p>
-<p>Uitvoer: <code>&lt;station&gt;_stats_multi.pkl</code></p>
+<section id="step-3-gw-tails-from-seas5-dcsm5-r-chunk-dir-es-seas5dcms5" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-gw-tails-from-seas5-dcsm5-r-chunk-dir-es-seas5dcms5">Step 3 – GW tails from SEAS5-DCSM5 (R chunk <code>dir-es-seas5dcms5</code>)</h2>
+<p>Fit the Generalised Weibull tail to the SEAS5-DCSM5 high water levels, omnidirectional and per wind direction sector.</p>
+<p>Output: <code>&lt;station&gt;_stats_multi.pkl</code></p>
 <div id="12" class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>statdata <span class="op">=</span> {}</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
@@ -371,13 +371,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        wl_dcsm[<span class="st">"wl"</span>], wl_dcsm[<span class="st">"dwind"</span>], WL, bins, caseId<span class="op">=</span>station</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    save_pkl(paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_multi.pkl"</span>), <span class="op">**</span>statdata[station])</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: GW-fit SEAS5-DCSM5 klaar"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: GW fit SEAS5-DCSM5 done"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-4-bootstrap-van-seas5-dcsm5-r-chunk-dir-estimate-bootstrap" class="level2">
-<h2 class="anchored" data-anchor-id="stap-4-bootstrap-van-seas5-dcsm5-r-chunk-dir-estimate-bootstrap">Stap 4 – Bootstrap van SEAS5-DCSM5 (R-chunk <code>dir-estimate-bootstrap</code>)</h2>
-<p>Trek <code>nb</code> bootstrap-steekproeven uit de SEAS5-DCSM5-data (er worden hele blokken herbemonsterd) en herhaal de GW-fit voor elke steekproef. Alleen de vormparameters worden bewaard: die worden gebruikt in stap 6 en 7.</p>
-<p>Uitvoer: <code>&lt;station&gt;_stats_wl_bootdata.pkl</code></p>
+<section id="step-4-bootstrap-of-seas5-dcsm5-r-chunk-dir-estimate-bootstrap" class="level2">
+<h2 class="anchored" data-anchor-id="step-4-bootstrap-of-seas5-dcsm5-r-chunk-dir-estimate-bootstrap">Step 4 – Bootstrap of SEAS5-DCSM5 (R chunk <code>dir-estimate-bootstrap</code>)</h2>
+<p>Draw <code>nb</code> bootstrap samples from the SEAS5-DCSM5 data (whole blocks are resampled) and repeat the GW fit for each sample. Only the shape parameters are stored: they are used in steps 6 and 7.</p>
+<p>Output: <code>&lt;station&gt;_stats_wl_bootdata.pkl</code></p>
 <div id="14" class="cell">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>bootdata <span class="op">=</span> {}</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
@@ -403,13 +403,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>        blockno<span class="op">=</span>blockno,</span>
 <span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    save_pkl(paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_wl_bootdata.pkl"</span>), <span class="op">**</span>bootdata[station])</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: bootstrap SEAS5-DCSM5 klaar"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: bootstrap SEAS5-DCSM5 done"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-5-gw-staarten-uit-de-metingen-r-chunk-omni-estimates-meas" class="level2">
-<h2 class="anchored" data-anchor-id="stap-5-gw-staarten-uit-de-metingen-r-chunk-omni-estimates-meas">Stap 5 – GW-staarten uit de metingen (R-chunk <code>omni-estimates-meas</code>)</h2>
-<p>Fit de GW-staart aan de metingen, met de vormparameter vastgezet op de schatting uit SEAS5-DCSM5 (stap 3).</p>
-<p>Uitvoer: <code>&lt;station&gt;_stats_multi_meas0.pkl</code> en <code>stats_omni_meas.pkl</code> (een lijst met de fits van alle stations van <code>r_stations</code>, zoals in R; bij een selectie van stations worden alleen die stations in de lijst bijgewerkt)</p>
+<section id="step-5-gw-tails-from-the-measurements-r-chunk-omni-estimates-meas" class="level2">
+<h2 class="anchored" data-anchor-id="step-5-gw-tails-from-the-measurements-r-chunk-omni-estimates-meas">Step 5 – GW tails from the measurements (R chunk <code>omni-estimates-meas</code>)</h2>
+<p>Fit the GW tail to the measurements, with the shape parameter fixed at the estimate from SEAS5-DCSM5 (step 3).</p>
+<p>Output: <code>&lt;station&gt;_stats_multi_meas0.pkl</code> and <code>stats_omni_meas.pkl</code> (a list with the fits of all stations of <code>r_stations</code>, as in R; with a selection of stations, only those stations are updated in the list)</p>
 <div id="16" class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>f_omni <span class="op">=</span> paths.out(<span class="st">"stats_omni_meas.pkl"</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>esmeasGW <span class="op">=</span> load_pkl(f_omni)[<span class="st">"esmeasGW"</span>] <span class="cf">if</span> f_omni.exists() <span class="cf">else</span> []</span>
@@ -432,12 +432,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>save_pkl(f_omni, esmeasGW<span class="op">=</span>esmeasGW)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-6-bootstrap-van-de-metingen-r-chunk-dir-estimate-meas-bootstrap" class="level2">
-<h2 class="anchored" data-anchor-id="stap-6-bootstrap-van-de-metingen-r-chunk-dir-estimate-meas-bootstrap">Stap 6 – Bootstrap van de metingen (R-chunk <code>dir-estimate-meas-bootstrap</code>)</h2>
-<p>Trek <code>nb</code> bootstrap-steekproeven van de meetjaren en herhaal de fit van stap 5 voor elke steekproef, met de vormparameters uit de bootstrap van SEAS5-DCSM5 (stap 4), zonder modelfout. (Het resultaat <code>meas1</code> wordt in R alleen voor figuren gebruikt.)</p>
-<p>Uitvoer: <code>&lt;station&gt;_meas_wl_bootdata.pkl</code> (de steekproeven) en <code>&lt;station&gt;_stats_multi_meas1.pkl</code></p>
+<section id="step-6-bootstrap-of-the-measurements-r-chunk-dir-estimate-meas-bootstrap" class="level2">
+<h2 class="anchored" data-anchor-id="step-6-bootstrap-of-the-measurements-r-chunk-dir-estimate-meas-bootstrap">Step 6 – Bootstrap of the measurements (R chunk <code>dir-estimate-meas-bootstrap</code>)</h2>
+<p>Draw <code>nb</code> bootstrap samples of the measurement years and repeat the fit of step 5 for each sample, with the shape parameters from the bootstrap of SEAS5-DCSM5 (step 4), without model error. (In R, the result <code>meas1</code> is only used for figures.)</p>
+<p>Output: <code>&lt;station&gt;_meas_wl_bootdata.pkl</code> (the samples) and <code>&lt;station&gt;_stats_multi_meas1.pkl</code></p>
 <div id="18" class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># variabelen van meas0 die worden overgenomen in meas1 en meas2</span></span>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># variables of meas0 that are copied to meas1 and meas2</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>meas0_keys <span class="op">=</span> [</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"esmeasGWpure"</span>,</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"esmeasGWfull"</span>,</span>
@@ -490,10 +490,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>    )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-7-bootstrap-met-modelfout-r-chunk-dir-estimate-meas-bootstrap-moderr" class="level2">
-<h2 class="anchored" data-anchor-id="stap-7-bootstrap-met-modelfout-r-chunk-dir-estimate-meas-bootstrap-moderr">Stap 7 – Bootstrap met modelfout (R-chunk <code>dir-estimate-meas-bootstrap-moderr</code>)</h2>
-<p>Hetzelfde als stap 6, maar eerst wordt een toevallige modelfout (standaardafwijking <code>modelstd</code> = 0,1) opgeteld bij de vormparameters.</p>
-<p>Uitvoer: <code>&lt;station&gt;_stats_multi_meas2.pkl</code></p>
+<section id="step-7-bootstrap-with-model-error-r-chunk-dir-estimate-meas-bootstrap-moderr" class="level2">
+<h2 class="anchored" data-anchor-id="step-7-bootstrap-with-model-error-r-chunk-dir-estimate-meas-bootstrap-moderr">Step 7 – Bootstrap with model error (R chunk <code>dir-estimate-meas-bootstrap-moderr</code>)</h2>
+<p>The same as step 6, but first a random model error (standard deviation <code>modelstd</code> = 0.1) is added to the shape parameters.</p>
+<p>Output: <code>&lt;station&gt;_stats_multi_meas2.pkl</code></p>
 <div id="20" class="cell">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>meas2 <span class="op">=</span> {}</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
@@ -521,24 +521,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>        Q0msd<span class="op">=</span>r[<span class="st">"Q0msd"</span>],</span>
 <span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    save_pkl(paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_multi_meas2.pkl"</span>), <span class="op">**</span>meas2[station])</span>
-<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: bootstrap met modelfout klaar"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: bootstrap with model error done"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-8-richtingsafhankelijkheid-gladstrijken-r-chunk-combine" class="level2">
-<h2 class="anchored" data-anchor-id="stap-8-richtingsafhankelijkheid-gladstrijken-r-chunk-combine">Stap 8 – Richtingsafhankelijkheid gladstrijken (R-chunk <code>combine</code>)</h2>
-<p>Combineer de omnidirectionele schattingen uit de metingen met de richtingsafhankelijkheid uit SEAS5-DCSM5, gladgestreken over de richtingssectoren. Dit is het eindresultaat dat voor de tabellen wordt gebruikt.</p>
-<p>Uitvoer: <code>&lt;station&gt;_stats_multi_meas3.pkl</code></p>
+<section id="step-8-smooth-the-directional-dependence-r-chunk-combine" class="level2">
+<h2 class="anchored" data-anchor-id="step-8-smooth-the-directional-dependence-r-chunk-combine">Step 8 – Smooth the directional dependence (R chunk <code>combine</code>)</h2>
+<p>Combine the omnidirectional estimates from the measurements with the directional dependence from SEAS5-DCSM5, smoothed over the direction sectors. This is the final result that is used for the tables.</p>
+<p>Output: <code>&lt;station&gt;_stats_multi_meas3.pkl</code></p>
 <div id="22" class="cell">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>meas3 <span class="op">=</span> {}</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    meas3[station] <span class="op">=</span> smooth_directionality(statdata[station], meas2[station], WL, bins)</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    save_pkl(paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_multi_meas3.pkl"</span>), <span class="op">**</span>meas3[station])</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss"> klaar"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss"> done"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="figuur-controle" class="level2">
-<h2 class="anchored" data-anchor-id="figuur-controle">Figuur (controle)</h2>
-<p>De uiteindelijke herhalingstijdwaarden van de hoogwaterstand per richting, voor enkele herhalingstijden, per station. (De overige figuren van het R-script zijn hier niet overgenomen.)</p>
+<section id="figure-check" class="level2">
+<h2 class="anchored" data-anchor-id="figure-check">Figure (check)</h2>
+<p>The final return values of the high water level per direction, for a few return periods, per station. (The other figures of the R script are not included here.)</p>
 <div id="24" class="cell">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> station <span class="kw">in</span> stations:</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    plot_returnlevels(</span>
@@ -546,7 +546,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>        bins.cats0,</span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>        WL.freq,</span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>        title<span class="op">=</span>station,</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>        ylabel<span class="op">=</span><span class="st">"hoogwaterstand [m]"</span>,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>        ylabel<span class="op">=</span><span class="st">"high water level [m]"</span>,</span>
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 

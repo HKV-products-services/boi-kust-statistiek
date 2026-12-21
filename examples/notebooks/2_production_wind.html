@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2. Tabellen voor de potentiële windsnelheid – kuststatistiek</title>
+<title>2. Tables for the potential wind speed – kuststatistiek</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -183,10 +183,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instellingen" id="toc-instellingen" class="nav-link active" data-scroll-target="#instellingen">Instellingen</a></li>
-  <li><a href="#voorbereiding" id="toc-voorbereiding" class="nav-link" data-scroll-target="#voorbereiding">Voorbereiding</a></li>
-  <li><a href="#stap-1-verdeling-van-de-windrichting-bij-hoek-van-holland-r-chunk-eiseas5" id="toc-stap-1-verdeling-van-de-windrichting-bij-hoek-van-holland-r-chunk-eiseas5" class="nav-link" data-scroll-target="#stap-1-verdeling-van-de-windrichting-bij-hoek-van-holland-r-chunk-eiseas5">Stap 1 – Verdeling van de windrichting bij Hoek van Holland (R-chunk <code>eiseas5</code>)</a></li>
-  <li><a href="#stap-2-weibull-refit-en-tabellen-r-chunks-wblfit-en-wblfit30" id="toc-stap-2-weibull-refit-en-tabellen-r-chunks-wblfit-en-wblfit30" class="nav-link" data-scroll-target="#stap-2-weibull-refit-en-tabellen-r-chunks-wblfit-en-wblfit30">Stap 2 – Weibull-refit en tabellen (R-chunks <code>wblfit</code> en <code>wblfit30</code>)</a></li>
+  <li><a href="#settings" id="toc-settings" class="nav-link active" data-scroll-target="#settings">Settings</a></li>
+  <li><a href="#preparation" id="toc-preparation" class="nav-link" data-scroll-target="#preparation">Preparation</a></li>
+  <li><a href="#step-1-distribution-of-the-wind-direction-at-hoek-van-holland-r-chunk-eiseas5" id="toc-step-1-distribution-of-the-wind-direction-at-hoek-van-holland-r-chunk-eiseas5" class="nav-link" data-scroll-target="#step-1-distribution-of-the-wind-direction-at-hoek-van-holland-r-chunk-eiseas5">Step 1 – Distribution of the wind direction at Hoek van Holland (R chunk <code>eiseas5</code>)</a></li>
+  <li><a href="#step-2-weibull-refit-and-tables-r-chunks-wblfit-and-wblfit30" id="toc-step-2-weibull-refit-and-tables-r-chunks-wblfit-and-wblfit30" class="nav-link" data-scroll-target="#step-2-weibull-refit-and-tables-r-chunks-wblfit-and-wblfit30">Step 2 – Weibull refit and tables (R chunks <code>wblfit</code> and <code>wblfit30</code>)</a></li>
   </ul>
 </nav>
     </div>
@@ -195,7 +195,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">2. Tabellen voor de potentiële windsnelheid</h1>
+<h1 class="title">2. Tables for the potential wind speed</h1>
 </div>
 
 
@@ -212,31 +212,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Python-versie van het R-script <strong><code>production-wind10-impr.Rmd</code></strong> (KNMI, versie februari 2026).</p>
-<p>Dit notebook maakt de tabellen van de potentiële windsnelheid (voor het BOI) uit de resultaten van <code>1_statistics_wind.ipynb</code>:</p>
+<p>Python version of the R script <strong><code>production-wind10-impr.Rmd</code></strong> (KNMI, version February 2026).</p>
+<p>This notebook makes the tables of the potential wind speed (for the BOI) from the results of <code>1_statistics_wind.ipynb</code>:</p>
 <ol type="1">
-<li>de verdeling van de windrichting bij Hoek van Holland uit SEAS5 berekenen. Deze tabel wordt voor alle stations gebruikt, ook in <code>6_production_wl.ipynb</code>;</li>
-<li>per station en richtingssector: een gewone 2-parameter Weibull-staart opnieuw fitten en de tabel met voorwaardelijke kansen berekenen, voor sectoren van 22,5 graden en van 30 graden.</li>
+<li>compute the distribution of the wind direction at Hoek van Holland from SEAS5. This table is used for all stations, also in <code>6_production_wl.ipynb</code>;</li>
+<li>per station and direction sector: refit an ordinary 2-parameter Weibull tail and compute the table of conditional probabilities, for sectors of 22.5 degrees and of 30 degrees.</li>
 </ol>
-<p><strong>Let op:</strong> het R-script maakt de tabellen met de richtingsverdeling uit het invoerbestand <code>hoekvanh_winddirs.RData</code> (<code>Table22h</code>, <code>Table30</code>), niet met de verdeling die het zelf berekent. Dit notebook gebruikt wel de zelf berekende verdeling (de csv-bestanden van stap 1). De twee verschillen 0,0001 in de grootste sector (225 graden en 240 graden); in die sector kan het laatste cijfer van de tabellen daardoor afwijken van de tabellen van KNMI.</p>
-<p>In dit notebook worden geen toevalsgetallen gebruikt.</p>
-<p><strong>Gebruik:</strong> voer eerst <code>1_statistics_wind.ipynb</code> uit, controleer de instellingen hieronder en voer daarna alle cellen uit.</p>
-<p>Uitvoer (dezelfde bestanden als het R-script, in <code>output_path</code>): - <code>&lt;station&gt;_2023_potwind_condprob_12hour_{22hdeg,30deg}_versionFeb2026.csv</code> - <code>&lt;station&gt;_2023_potwind_Wbltails_{22hdeg,30deg}_versionFeb2026.csv</code> - <code>&lt;station&gt;_2023_potwind_stats_refit_22hdeg_versionFeb2026.pkl</code>, <code>&lt;station&gt;_2023_potwind_stats_wind_refit_30deg_versionFeb2026.pkl</code> - <code>hoekvanh_2035_windrichting_{22hdeg,30deg}_versionFeb2026.csv</code></p>
-<section id="instellingen" class="level2">
-<h2 class="anchored" data-anchor-id="instellingen">Instellingen</h2>
-<p>De standaardwaarden van de mappen staan in <code>kuststatistiek/settings.py</code>.</p>
+<p><strong>Note:</strong> the R script makes the tables with the direction distribution from the input file <code>hoekvanh_winddirs.RData</code> (<code>Table22h</code>, <code>Table30</code>), not with the distribution it computes itself. This notebook does use the distribution it computes itself (the csv files of step 1). The two differ by 0.0001 in the largest sector (225 degrees and 240 degrees); in that sector the last digit of the tables can therefore differ from the KNMI tables.</p>
+<p>No random numbers are used in this notebook.</p>
+<p><strong>Usage:</strong> first run <code>1_statistics_wind.ipynb</code>, check the settings below and then run all cells.</p>
+<p>Output (the same files as the R script, in <code>output_path</code>): - <code>&lt;station&gt;_2023_potwind_condprob_12hour_{22hdeg,30deg}_versionFeb2026.csv</code> - <code>&lt;station&gt;_2023_potwind_Wbltails_{22hdeg,30deg}_versionFeb2026.csv</code> - <code>&lt;station&gt;_2023_potwind_stats_refit_22hdeg_versionFeb2026.pkl</code>, <code>&lt;station&gt;_2023_potwind_stats_wind_refit_30deg_versionFeb2026.pkl</code> - <code>hoekvanh_2035_windrichting_{22hdeg,30deg}_versionFeb2026.csv</code></p>
+<section id="settings" class="level2">
+<h2 class="anchored" data-anchor-id="settings">Settings</h2>
+<p>The default values of the folders are in <code>kuststatistiek/settings.py</code>.</p>
 <div id="2" class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek <span class="im">import</span> settings</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>input_path <span class="op">=</span> settings.DATA_PATH  <span class="co"># map met de aangeleverde invoerdata</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>input_path <span class="op">=</span> settings.DATA_PATH  <span class="co"># folder with the supplied input data</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>output_path <span class="op">=</span> (</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    settings.OUTPUT_PATH</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># map met de resultaten van notebook 1; de tabellen komen hier ook</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># folder with the results of notebook 1; the tables are written here too</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="voorbereiding" class="level2">
-<h2 class="anchored" data-anchor-id="voorbereiding">Voorbereiding</h2>
-<p>Laad de instellingen en het model voor de extremale index die notebook 1 heeft weggeschreven. De stations zijn die van de R-run; stations die in notebook 1 niet zijn doorgerekend, worden overgeslagen.</p>
+<section id="preparation" class="level2">
+<h2 class="anchored" data-anchor-id="preparation">Preparation</h2>
+<p>Load the settings and the model for the extremal index that notebook 1 has written. The stations are those of the R run; stations that were not run in notebook 1 are skipped.</p>
 <div id="4" class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek.settings <span class="im">import</span> Paths, ProductionBins</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek.io.read_wind <span class="im">import</span> read_seas5_wind</span>
@@ -251,21 +251,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> load_pkl(paths.out(<span class="st">"statistics-wind10settings.pkl"</span>))</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>eimdl <span class="op">=</span> load_pkl(paths.out(<span class="st">"eimdl.pkl"</span>))[<span class="st">"eimdl"</span>]</span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>stations <span class="op">=</span> s[<span class="st">"stationsys5"</span>]</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>pbins <span class="op">=</span> ProductionBins()  <span class="co"># sectoren van 22,5 en 30 graden voor de tabellen</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>pbins <span class="op">=</span> ProductionBins()  <span class="co"># sectors of 22.5 and 30 degrees for the tables</span></span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"stations:"</span>, stations)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-1-verdeling-van-de-windrichting-bij-hoek-van-holland-r-chunk-eiseas5" class="level2">
-<h2 class="anchored" data-anchor-id="stap-1-verdeling-van-de-windrichting-bij-hoek-van-holland-r-chunk-eiseas5">Stap 1 – Verdeling van de windrichting bij Hoek van Holland (R-chunk <code>eiseas5</code>)</h2>
-<p>Het deel van de tijd dat de wind uit elke sector komt, berekend uit de richting van de SEAS5-windschuifspanning. Deze bestanden worden hieronder in stap 2 en in <code>6_production_wl.ipynb</code> gebruikt.</p>
+<section id="step-1-distribution-of-the-wind-direction-at-hoek-van-holland-r-chunk-eiseas5" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-distribution-of-the-wind-direction-at-hoek-van-holland-r-chunk-eiseas5">Step 1 – Distribution of the wind direction at Hoek van Holland (R chunk <code>eiseas5</code>)</h2>
+<p>The fraction of time that the wind comes from each sector, computed from the direction of the SEAS5 wind stress. These files are used below in step 2 and in <code>6_production_wl.ipynb</code>.</p>
 <div id="6" class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>dstress <span class="op">=</span> read_seas5_wind(<span class="st">"hoekvanh"</span>, paths.input_path)[<span class="st">"dstress"</span>]</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>direction_distribution(dstress, pbins, paths)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="stap-2-weibull-refit-en-tabellen-r-chunks-wblfit-en-wblfit30" class="level2">
-<h2 class="anchored" data-anchor-id="stap-2-weibull-refit-en-tabellen-r-chunks-wblfit-en-wblfit30">Stap 2 – Weibull-refit en tabellen (R-chunks <code>wblfit</code> en <code>wblfit30</code>)</h2>
-<p>Eerst voor sectoren van 22,5 graden, daarna voor sectoren van 30 graden, met de richtingsverdeling uit stap 1.</p>
+<section id="step-2-weibull-refit-and-tables-r-chunks-wblfit-and-wblfit30" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-weibull-refit-and-tables-r-chunks-wblfit-and-wblfit30">Step 2 – Weibull refit and tables (R chunks <code>wblfit</code> and <code>wblfit30</code>)</h2>
+<p>First for sectors of 22.5 degrees, then for sectors of 30 degrees, with the direction distribution from step 1.</p>
 <div id="8" class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ptab22 <span class="op">=</span> read_direction_table(</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    paths.out(<span class="st">"hoekvanh_2035_windrichting_22hdeg_versionFeb2026.csv"</span>)</span>
@@ -279,7 +279,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        f <span class="op">=</span> paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_wind_boot2.pkl"</span>)</span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> f.exists():</span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>                <span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>f<span class="sc">.</span>name<span class="sc">}</span><span class="ss"> niet gevonden, overgeslagen (voer eerst notebook 1 uit voor dit station)"</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>                <span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>f<span class="sc">.</span>name<span class="sc">}</span><span class="ss"> not found, skipped (first run notebook 1 for this station)"</span></span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>            )</span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        boot2 <span class="op">=</span> load_pkl(f)</span>
@@ -296,7 +296,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>            paths,</span>
 <span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>            s[<span class="st">"resolutionfactor"</span>],</span>
 <span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: windtabellen </span><span class="sc">{</span>dirbins<span class="sc">}</span><span class="ss"> graden klaar"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: wind tables </span><span class="sc">{</span>dirbins<span class="sc">}</span><span class="ss"> degrees done"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 

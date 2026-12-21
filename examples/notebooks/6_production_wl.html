@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>6. Tabellen voor de hoogwaterstand – kuststatistiek</title>
+<title>6. Tables for the high water level – kuststatistiek</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -183,9 +183,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instellingen" id="toc-instellingen" class="nav-link active" data-scroll-target="#instellingen">Instellingen</a></li>
-  <li><a href="#voorbereiding" id="toc-voorbereiding" class="nav-link" data-scroll-target="#voorbereiding">Voorbereiding</a></li>
-  <li><a href="#weibull-refit-en-tabellen-r-chunks-wblfit-en-wblfit30" id="toc-weibull-refit-en-tabellen-r-chunks-wblfit-en-wblfit30" class="nav-link" data-scroll-target="#weibull-refit-en-tabellen-r-chunks-wblfit-en-wblfit30">Weibull-refit en tabellen (R-chunks <code>wblfit</code> en <code>wblfit30</code>)</a></li>
+  <li><a href="#settings" id="toc-settings" class="nav-link active" data-scroll-target="#settings">Settings</a></li>
+  <li><a href="#preparation" id="toc-preparation" class="nav-link" data-scroll-target="#preparation">Preparation</a></li>
+  <li><a href="#weibull-refit-and-tables-r-chunks-wblfit-and-wblfit30" id="toc-weibull-refit-and-tables-r-chunks-wblfit-and-wblfit30" class="nav-link" data-scroll-target="#weibull-refit-and-tables-r-chunks-wblfit-and-wblfit30">Weibull refit and tables (R chunks <code>wblfit</code> and <code>wblfit30</code>)</a></li>
   </ul>
 </nav>
     </div>
@@ -194,7 +194,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">6. Tabellen voor de hoogwaterstand</h1>
+<h1 class="title">6. Tables for the high water level</h1>
 </div>
 
 
@@ -211,24 +211,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Python-versie van het R-script <strong><code>production-wl10extended-impr.Rmd</code></strong> (KNMI, februari 2026).</p>
-<p>Dit notebook maakt de tabellen van de hoogwaterstand (zichtjaar 2035) voor de hoofdstations en de overige stations. Per station en richtingssector wordt een gewone 2-parameter Weibull-staart opnieuw gefit en de tabel met voorwaardelijke kansen berekend, eerst voor sectoren van 22,5 graden, daarna voor sectoren van 30 graden. In dit notebook worden geen toevalsgetallen gebruikt.</p>
-<p><strong>Gebruik:</strong> voer eerst <code>2_production_wind.ipynb</code> (richtingsverdeling), <code>3_statistics_wl.ipynb</code> en <code>4_statistics_wl_others.ipynb</code> uit (die maken <code>&lt;station&gt;_stats_multi_meas3.pkl</code>), controleer daarna de instellingen hieronder en voer alle cellen uit.</p>
-<p><strong>Let op:</strong> dit notebook gebruikt de kansen per richtingssector uit de bestanden die notebook 2 maakt: <code>hoekvanh_2035_windrichting_22hdeg_versionFeb2026.csv</code> en <code>hoekvanh_2035_windrichting_30deg_versionFeb2026.csv</code> (in <code>output_path</code>). Het aangeleverde R-script stopt met een foutmelding op de regel die deze verdeling inleest (<code>Table22h[2, j]</code> na <code>read.csv(skip = 1)</code>). De tabellen van KNMI zijn gemaakt met de kansen uit <code>hoekvanh_winddirs.RData</code> (<code>Table22h[2, ]</code> en <code>Table30[2, ]</code>); die verschillen in de sector van 225 graden (en 240 graden) 0,0001 van de csv-bestanden. In die sectoren kan het laatste cijfer van de tabellen daardoor afwijken van de tabellen van KNMI.</p>
-<p>Uitvoer (dezelfde bestanden als het R-script, in <code>output_path</code>): - <code>&lt;station&gt;_2035_wl_condprob_12hour_{22hdeg,30deg}_versionFeb2026.csv</code> - <code>&lt;station&gt;_2035_wl_Wbltails_{22hdeg,30deg}_versionFeb2026.csv</code> - <code>&lt;station&gt;_2035_wl_stats_refit_{22hdeg,30deg}_versionFeb2026.pkl</code></p>
-<p>Volgend notebook: <code>7_dependence.ipynb</code>.</p>
-<section id="instellingen" class="level2">
-<h2 class="anchored" data-anchor-id="instellingen">Instellingen</h2>
-<p>De standaardwaarden van de mappen staan in <code>kuststatistiek/settings.py</code>.</p>
+<p>Python version of the R script <strong><code>production-wl10extended-impr.Rmd</code></strong> (KNMI, February 2026).</p>
+<p>This notebook makes the tables of the high water level (reference year 2035) for the main stations and the other stations. Per station and direction sector, an ordinary 2-parameter Weibull tail is refitted and the table of conditional probabilities is computed, first for sectors of 22.5 degrees, then for sectors of 30 degrees. No random numbers are used in this notebook.</p>
+<p><strong>Usage:</strong> first run <code>2_production_wind.ipynb</code> (direction distribution), <code>3_statistics_wl.ipynb</code> and <code>4_statistics_wl_others.ipynb</code> (these make <code>&lt;station&gt;_stats_multi_meas3.pkl</code>), then check the settings below and run all cells.</p>
+<p><strong>Note:</strong> this notebook uses the probabilities per direction sector from the files that notebook 2 makes: <code>hoekvanh_2035_windrichting_22hdeg_versionFeb2026.csv</code> and <code>hoekvanh_2035_windrichting_30deg_versionFeb2026.csv</code> (in <code>output_path</code>). The supplied R script stops with an error on the line that reads this distribution (<code>Table22h[2, j]</code> after <code>read.csv(skip = 1)</code>). The KNMI tables were made with the probabilities from <code>hoekvanh_winddirs.RData</code> (<code>Table22h[2, ]</code> and <code>Table30[2, ]</code>); these differ by 0.0001 from the csv files in the sector of 225 degrees (and 240 degrees). In those sectors the last digit of the tables can therefore differ from the KNMI tables.</p>
+<p>Output (the same files as the R script, in <code>output_path</code>): - <code>&lt;station&gt;_2035_wl_condprob_12hour_{22hdeg,30deg}_versionFeb2026.csv</code> - <code>&lt;station&gt;_2035_wl_Wbltails_{22hdeg,30deg}_versionFeb2026.csv</code> - <code>&lt;station&gt;_2035_wl_stats_refit_{22hdeg,30deg}_versionFeb2026.pkl</code></p>
+<p>Next notebook: <code>7_dependence.ipynb</code>.</p>
+<section id="settings" class="level2">
+<h2 class="anchored" data-anchor-id="settings">Settings</h2>
+<p>The default values of the folders are in <code>kuststatistiek/settings.py</code>.</p>
 <div id="2" class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek <span class="im">import</span> settings</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>input_path <span class="op">=</span> settings.DATA_PATH  <span class="co"># map met de aangeleverde invoerdata</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>input_path <span class="op">=</span> settings.DATA_PATH  <span class="co"># folder with the supplied input data</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>output_path <span class="op">=</span> (</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    settings.OUTPUT_PATH</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># map met de resultaten van notebooks 2-4; de tabellen komen hier ook</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># folder with the results of notebooks 2-4; the tables are written here too</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># stations waarvoor je tabellen wilt maken (elke selectie en volgorde is goed)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># stations to make tables for (any selection and order is fine)</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>stations <span class="op">=</span> [</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"hansweert"</span>,</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"vlissing"</span>,</span>
@@ -245,19 +245,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="voorbereiding" class="level2">
-<h2 class="anchored" data-anchor-id="voorbereiding">Voorbereiding</h2>
+<section id="preparation" class="level2">
+<h2 class="anchored" data-anchor-id="preparation">Preparation</h2>
 <div id="4" class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek.settings <span class="im">import</span> Paths, ProductionBins, FREQ</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek.production <span class="im">import</span> read_direction_table, weibull_refit_wl</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> kuststatistiek.rutils <span class="im">import</span> load_pkl</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>SLR <span class="op">=</span> <span class="fl">0.003</span> <span class="op">*</span> (<span class="dv">2035</span> <span class="op">-</span> <span class="dv">2019</span>)  <span class="co"># zeespiegelstijging 2019 -&gt; 2035 [m]</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>SLR <span class="op">=</span> <span class="fl">0.003</span> <span class="op">*</span> (<span class="dv">2035</span> <span class="op">-</span> <span class="dv">2019</span>)  <span class="co"># sea level rise 2019 -&gt; 2035 [m]</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>paths <span class="op">=</span> Paths(input_path<span class="op">=</span>input_path, output_path<span class="op">=</span>output_path)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>pbins <span class="op">=</span> ProductionBins()  <span class="co"># sectoren van 22,5 en 30 graden voor de tabellen</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>pbins <span class="op">=</span> ProductionBins()  <span class="co"># sectors of 22.5 and 30 degrees for the tables</span></span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># windrichtingsverdeling van Hoek van Holland (uitvoer van notebook 2), gebruikt voor alle stations</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># wind direction distribution of Hoek van Holland (output of notebook 2), used for all stations</span></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>ptab22 <span class="op">=</span> read_direction_table(</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    paths.out(<span class="st">"hoekvanh_2035_windrichting_22hdeg_versionFeb2026.csv"</span>)</span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>)</span>
@@ -266,19 +266,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="weibull-refit-en-tabellen-r-chunks-wblfit-en-wblfit30" class="level2">
-<h2 class="anchored" data-anchor-id="weibull-refit-en-tabellen-r-chunks-wblfit-en-wblfit30">Weibull-refit en tabellen (R-chunks <code>wblfit</code> en <code>wblfit30</code>)</h2>
+<section id="weibull-refit-and-tables-r-chunks-wblfit-and-wblfit30" class="level2">
+<h2 class="anchored" data-anchor-id="weibull-refit-and-tables-r-chunks-wblfit-and-wblfit30">Weibull refit and tables (R chunks <code>wblfit</code> and <code>wblfit30</code>)</h2>
 <div id="6" class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> dirbins, ptab <span class="kw">in</span> [(<span class="st">"22h"</span>, ptab22), (<span class="st">"30"</span>, ptab30)]:</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> station <span class="kw">in</span> stations:</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        f <span class="op">=</span> paths.out(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">_stats_multi_meas3.pkl"</span>)</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> f.exists():</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                <span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>f<span class="sc">.</span>name<span class="sc">}</span><span class="ss"> niet gevonden, overgeslagen (voer eerst notebook 3 of 4 uit)"</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                <span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>f<span class="sc">.</span>name<span class="sc">}</span><span class="ss"> not found, skipped (first run notebook 3 or 4)"</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>            )</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        weibull_refit_wl(station, load_pkl(f), FREQ, pbins, ptab, dirbins, paths, SLR)</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: waterstandstabellen </span><span class="sc">{</span>dirbins<span class="sc">}</span><span class="ss"> graden klaar"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>station<span class="sc">}</span><span class="ss">: water level tables </span><span class="sc">{</span>dirbins<span class="sc">}</span><span class="ss"> degrees done"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 
