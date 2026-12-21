@@ -5,7 +5,7 @@ February 2026). The Python version was made by HKV as part of a review of the R-
 `docs/examples/notebooks` that performs the same steps in the same order. From `set.seed(...)` onwards, a
 run of the notebook gives the same results as the R script, including the bootstrap samples.
 
-| R-script (versie feb. 2026)            | Python-notebook                  | seed    |
+| R-script (version Feb 2026)            | Python-notebook                  | seed    |
 |------------------------------------------|----------------------------------|---------|
 | `statistics-wind10-impr.Rmd`             | `1_statistics_wind.ipynb`        | 449723  |
 | `production-wind10-impr.Rmd`             | `2_production_wind.ipynb`        | –       |
@@ -15,27 +15,27 @@ run of the notebook gives the same results as the R script, including the bootst
 | `production-wl10extended-impr.Rmd`       | `6_production_wl.ipynb`          | –       |
 | `dependence-wlwind10-impr.Rmd` (production-chunk) | `7_dependence.ipynb`    | –       |
 
-## Opbouw van de repository
+## Repository structure
 
-| pad | inhoud |
+| path | contents |
 |-----|--------|
-| `src/kuststatistiek/` | het Python-package |
-| `docs/examples/notebooks/` | de notebooks (één per R-script), opgeslagen zonder uitvoer |
-| `docs/` | Quarto-website met de notebooks en de API-referentie (quartodoc) |
+| `src/kuststatistiek/` | the Python-package |
+| `docs/examples/notebooks/` | the notebooks (one per R-script), saved without output|
+| `docs/` | Quarto-website with the notebooks and the API-reference (quartodoc) |
 | `test/` | pytest-tests |
 
-## Installatie
+## Installation
 
-De omgeving wordt beheerd met [Pixi](https://pixi.prefix.dev/latest/). Pixi is een package- en omgevingsbeheerder. Met pixi installeert iedereen met één commando precies dezelfde, vastgelegde projectomgeving, inclusief de juiste Python-versie, zonder handmatige acties met conda, venv of pip.
+The environment is managed with [Pixi](https://pixi.prefix.dev/latest/). Pixi is a package and environment manager. With pixi, anyone can install exactly the same, locked project environment with a single command, including the correct Python version, without manual steps with conda, venv or pip.
 
 <details>
 <summary>Windows</summary>
 
-1. Installeer pixi eenmalig, in PowerShell:
+1. Install pixi once, in PowerShell:
 ```powershell
 iwr -useb https://pixi.sh/install.ps1 | iex
 ```
-Sluit PowerShell en open opnieuw.
+Close PowerShell and open it again.
 </details>
 
 <details>
@@ -47,92 +47,116 @@ curl -fsSL https://pixi.sh/install.sh | bash
 
 </details>
 
-2. Clone de repository in een gewenste werkmap, bijv.:
+2. Clone the repository into a working folder of your choice, e.g.:
 ```bash
 cd C:\Users\<username>\GitHub
 git clone https://github.com/HKV-products-services/boi-kust-statistiek.git
 cd boi-kust-statistiek
 ```
-3. Installeer daarna de omgeving (inclusief het package zelf, editable) en de pre-commit hooks:
+3. Then install the environment (including the package itself, editable) and the pre-commit hooks:
 
 ```bash
 pixi install
 ```
-Handige taken: `pixi run pytest`, `pixi run pre-commit`, `pixi run docs` (preview van de website).
+Useful tasks: `pixi run pytest`, `pixi run pre-commit`, `pixi run docs` (preview of the website).
 
-4. Open in VS Code (of ander programma waarin je met Python werkt) de geïnstalleerde Folder (C:\Users\<username>\GitHub\boi-kust-statistiek) en zorg dat je de bijbehorende pixi omgeving selecteert als Python kernel (.pixi\envs\default\python.exe).
+4. In VS Code (or another program you use for Python), open the installed folder(C:\Users\<username>\GitHub\boi-kust-statistiek) and make sure you select the corresponding pixi environment as the Python kernel (.pixi\envs\default\python.exe).
 
-De repository (zonder omgeving) kan ook geïnstalleerd worden met:
+The repository (without environment) can also be installed with:
 ```bash
 pip install boi-kust-statistiek
 ```
 
-## Gebruik
+## Usage
 
-1. Open de folder met de notebooks: `docs/examples/notebooks/`
-2. Geef aan waar de invoerdata staan en waar de resultaten heen moeten, door
-   `input_path` / `output_path` aan te passen in de cel **Settings** bovenaan elk notebook (of met de omgevingsvariabelen
-   (`KUSTSTATISTIEK_DATA_PATH`, `KUSTSTATISTIEK_OUTPUT_PATH`, `KUSTSTATISTIEK_FIG_PATH`)). De invoerdata zijn de
-   map `data` uit het KNMI-archief `Update_statistiek_zeewaterstand_wind_06_archive_Feb2026`; ze staan niet
-   in deze repository, maar kunnen opgevraagd worden bij Rijkswaterstaat, KNMI of HKV.
-3. Open het notebook in VS Code (of Jupyter) en kies de pixi-omgeving (`.pixi/envs/default`).
-   Controleer waar nodig `stations` en `nb` (aantal bootstrap-samples) in de cel Settings.
-4. Voer alle cellen uit (*Run All*). Elke stap komt overeen met een R-chunk; de naam van de chunk staat in de kop.
+1. Open the folder with the notebooks: `docs/examples/notebooks/`
+2. Specify where the input data are and where the results should go, by changing
+   `input_path` / `output_path` in the **Settings** cell at the top of each notebook (or with the environment variables
+   `KUSTSTATISTIEK_DATA_PATH`, `KUSTSTATISTIEK_OUTPUT_PATH`, `KUSTSTATISTIEK_FIG_PATH`). The input data are the
+   `data` folder from the KNMI archive `Update_statistiek_zeewaterstand_wind_06_archive_Feb2026`; they are not
+   in this repository, but can be requested from [IPLO](https://iplo.nl/stel-vraag/).
+3. Open the notebook in VS Code (or Jupyter) and select the pixi environment (`.pixi/envs/default`).
+   Where needed, check `stations` and `nb` (number of bootstrap samples) in the **Settings** cell.
+4. Run all cells (*Run All*). Each step corresponds to an R chunk; the name of the chunk is in the heading.
 
-Draai de notebooks in de volgorde van hun nummers: latere notebooks lezen de resultaten van eerdere
-(2 heeft 1 nodig; 4 heeft 3 nodig; 6 heeft 2, 3 en 4 nodig; 5 en 7 hebben alleen de invoerdata nodig).
-De statistiek-notebooks met bootstraps zijn traag: ongeveer 1 minuut per bootstrap-sample per station
-(100 samples x 7 stations is ongeveer een halve dag per notebook).
+Run the notebooks in the order of their numbers: later notebooks read the results of earlier ones
+(2 needs 1; 4 needs 3; 6 needs 2, 3 and 4; 5 and 7 only need the input data).
+The `statistics` notebooks with bootstraps are slow: roughly 1 minute per bootstrap sample per station
+(100 samples x 7 stations is about half a day per notebook).
 
-`stations` kan elke selectie van stations zijn, in elke volgorde (bijv. alleen `["hoekvanh"]`): elk station
-krijgt nog steeds precies de toevalsgetallen die het in de R-run met alle stations krijgt. De notebooks spelen
-eerst de trekkingen van de R-run na voor alle stations van `r_stations` (de stationslijst van de R-run, in
-R-volgorde; duurt ongeveer een halve minuut, zonder fits) en bewaren per station en stap de positie in de
-toevalsreeks waar R voor dat station begint te trekken (`kuststatistiek/rstream.py`).
-Om dezelfde resultaten als een R-run te krijgen, moeten `nb` en `r_stations` gelijk zijn aan die van die R-run.
-Elke cel die toevalsgetallen trekt, begint zelf met `set.seed` of met een eigen kopie van de bewaarde positie
-in de reeks, zodat elke cel opnieuw kan worden uitgevoerd (bijv. na een onderbreking) zonder dat de
-toevalsgetallen veranderen.
-Notebooks 2 en 6 slaan stations over waarvan de resultaten er nog niet zijn. De afhankelijkheidstabellen
-(notebook 7) hebben één rij per station, in de volgorde van `stations`.
+`stations` can be any selection of stations, in any order (e.g. only `["hoekvanh"]`): each station
+still gets exactly the random numbers it gets in the R run with all stations. The notebooks first
+replay the draws of the R run for all stations in `r_stations` (the station list of the R run, in
+R order; takes about half a minute, without fits) and store, per station and step, the position in the
+random stream where R starts drawing for that station (`kuststatistiek/rstream.py`).
+To get the same results as an R run, `nb` and `r_stations` must be equal to those of that R run.
+Each cell that draws random numbers starts with its own `set.seed` or with its own copy of the stored position
+in the stream, so that each cell can be re-run (e.g. after an interruption) without the random numbers changing.
+Notebooks 2 and 6 skip stations whose results are not yet available. The dependence tables (notebook 7) have one 
+row per station, in the order of `stations`.
 
-De standaardwaarden van `input_path`, `output_path`, `nb` en `r_stations` staan in `src/kuststatistiek/settings.py`
+The default values of `input_path`, `output_path`, `nb` and `r_stations` are in `src/kuststatistiek/settings.py`
 (`DATA_PATH`, `OUTPUT_PATH`, `NB`, `WIND_STATIONS` / `WL_STATIONS` / `OTHER_STATIONS`).
 
-Uitvoerbestanden hebben de R-namen met extensie `.pkl` (een dict met precies de variabelenamen van de
-R-aanroep `save()`); CSV-tabellen hebben de R-namen en hetzelfde tekstformaat als R's `write.csv`.
+Output files have the R names with the extension `.pkl` (a dict with exactly the variable names of the
+R call `save()`); CSV tables have the R names and the same text format as R's `write.csv`.
 
-## Voorbewerking van de SEAS5/DCSM-5-modeldata
+## Preprocessing of the SEAS5/DCSM5 model data
 
-De invoerbestanden `<station>_multi_int.RData` en `<station>_wind.RData` zijn door KNMI gemaakt met de
-R-scripts `readmixed.R`, `concat_multi_ex.R` en `concat_wind.R` (in het KNMI-archief, naast `data`). Deze
-scripts zijn geport naar `kuststatistiek.preprocessing`:
+The input files `<station>_multi_int.RData` and `<station>_wind.RData` were made by KNMI with the 
+R-scripts `readmixed.R`, `concat_multi_ex.R` and `concat_wind.R` (in the KNMI-archive, next to `data`). These
+scripts have been ported to `kuststatistiek.preprocessing`:
 
-| R-script              | Python                       | resultaat |
+| R-script              | Python                       | result |
 |-----------------------|------------------------------|-----------|
-| `readmixed.R`         | `read_mixed` / `read_mixed_file` | per SEAS5-run en station de hoogwaterstanden van DCSM-5 met wind en windschuifspanning van het dichtstbijzijnde SEAS5-roosterpunt: `<station>_<run>_int.nc` |
+| `readmixed.R`         | `read_mixed` / `read_mixed_file` | per SEAS5 run and station, the high water levels from DCSM-5 with wind and wind stress from the nearest SEAS5 grid point:  `<station>_<run>_int.nc` |
 | `concat_multi_ex.R`   | `concat_multi`               | `<station>_multi_int.nc` (dt, wl, surge, mstress, dstress, mwind, dwind, timelength) |
 | `concat_wind.R`       | `concat_wind`                | `<station>_wind.nc` (dt, mstress, dstress, mwind, dwind, timelength) |
 
 ```python
 from kuststatistiek.preprocessing import read_mixed, concat_multi
 
-# de paden in selection_stress_wind_tide.txt verwijzen naar de KNMI-servers; vertaal ze naar de lokale kopie
+# the paths in selection_stress_wind_tide.txt point to the KNMI servers; translate them to the local copy
 read_mixed("selection_stress_wind_tide.txt", out_dir="collocated/vlissing",
            path_map={"/net/pc200003/nobackup_1/users/brinkh": "D:/SEAS5"}, stations=["vlissing"],
            lat=[51.42], lon=[3.50])
 concat_multi("collocated", stations=["vlissing"], out_path="data")
 ```
 
-- Python kan geen R-lijsten naar `.RData` schrijven; de voorbewerking schrijft daarom netCDF met dezelfde
-  variabelenamen. `read_seas5_wind` en `read_seas5_multi` lezen het `.RData`-bestand als dat er is, en anders
-  het `.nc`-bestand. `concat_multi` leest zowel de `.RData`-bestanden van `readmixed.R` als de `.nc`-bestanden
-  van `read_mixed`.
-- Voor de ruwe modeldata (netCDF-bestanden van SEAS5 en DCSM-5 op de KNMI-servers, zie
-  `selection_stress_wind_tide.txt`) is toegang via KNMI nodig; ze zitten niet in het archief.
-- De ports zijn op synthetische data vergeleken met de R-scripts (R 4.5.3): met `discard_first_month=False` zijn
-  de uitkomsten identiek, op 1 ulp in `mstress`/`mwind` na in enkele gevallen waarin `sqrt` van R onder Windows
-  niet correct afrondt.
+- Python cannot write R lists to `.RData`; the preprocessing therefore writes netCDF with the same
+   variable names. `read_seas5_wind` and `read_seas5_multi` read the `.RData` file if it exists, and otherwise
+   the `.nc` file. `concat_multi` reads both the `.RData` files from `readmixed.R` and the `.nc` files
+   from `read_mixed`.
+- The raw model data (netCDF files of SEAS5 and DCSM-5 on the KNMI servers, see
+   `selection_stress_wind_tide.txt`) require access via KNMI; they are not included in the archive.
+- The ports have been compared with the R scripts on synthetic data (R 4.5.3): with `discard_first_month=False`
+   the results are identical, except for 1 ulp in `mstress`/`mwind` in a few cases where R's `sqrt` on Windows
+   does not round correctly.
+
+## Package `kuststatistiek`
+
+| module          | inhoud |
+|-----------------|--------|
+| `rrandom.py`    | R's toevalsgetallen: Mersenne-Twister met R's `set.seed`-scrambling, `runif`, `rnorm` (inversie, R's `qnorm`), `sample` (rejection sampling van R >= 3.6) |
+| `rstream.py`    | R's toevalsreeks opgesplitst per station: speelt de trekkingen van een R-run na en bewaart de positie in de reeks per station en stap, zodat stations in elke volgorde of selectie kunnen worden doorgerekend |
+| `rutils.py`     | R-semantiek: `approx`, `quantile` (type 7), `signif`, `sum/mean/sd` (sommatie in long double), `loess` (scikit-misc = de netlib-code van R), `%*%`, opmaak van `write.csv` |
+| `gw.py`         | `FitGW_iHilli`, `qGWdisp`, `h` (EVTools), `esextr`, `collect`, `assigncat`, `taildir` |
+| `evtools.py`    | `EI`, `Wfit`, `tau2upot`, `tau2u10`, `correctfrequencies`, `eimdl` |
+| `analysis.py`   | de rekenchunks (fits, bootstraps, afvlakking, combinatie voor de overige stations) |
+| `production.py` | Weibull-herfit en tabellen met conditionele kansen (22,5 en 30 graden, omni) |
+| `preprocessing.py` | voorbewerking van de SEAS5/DCSM-5-modeldata (`readmixed.R`, `concat_multi_ex.R`, `concat_wind.R`) |
+| `io/`           | inleesroutines voor KNMI-winddata, getijmeetstations, Texel Noordzee-data, SEAS5(-DCSM5)-bestanden, een minimale `.RData`-lezer (`rdata.py`), netCDF (`netcdf.py`) |
+| `settings.py`   | constanten, richtingsklassen (statistiek: noord = 0; productie: noord = 360), stationstabellen |
+| `plotting.py`   | optionele figuren |
+
+Required: numpy, pandas, scipy, pyreadr, netCDF4, scikit-misc, tqdm, matplotlib (and ipykernel to run the notebooks); these are all included in the pixi environment.
+
+## References
+
+- For details of the underlying methods and data, we refer to the KNMI-report (in Dutch) `[Een nieuwe statistische analyse van extreme zeewaterstand en wind op zee op basis van meetgegevens en modeldata](https://www.knmi.nl/research/publications/een-nieuwe-statistische-analyse-van-extreme-zeewaterstand-en-wind-op-zee-op-basis-van-meetgegevens-en-modeldata)'
+- For details of the translation of the methods into code in Python and R and details of the code review, we refer to the HKV-report (in Dutch) `[Bevindingen code review : Controle van de nieuwe wind- en zeewaterstandstatistiek](https://open.rijkswaterstaat.nl/@301554/bevindingen-code-review-controle-nieuwe/)` 
+  
+## Addendum of Code review report
 
 Correcties van de bevindingen uit de code review (standaard aan; `discard_first_month=False` geeft het gedrag
 van de R-scripts):
@@ -152,25 +176,7 @@ van de R-scripts):
 - **Texel Noordzee** (`SEAS5_hwloc_230.RData`) is niet met `readmixed.R` gemaakt en het script ontbreekt; dit kan
   niet worden gereconstrueerd. `read_mixed` kan wel extra stations verwerken (`stations`, `lat`, `lon`) als de
   variabelenaam in de DCSM-5-bestanden bekend is.
-
-## Package `kuststatistiek`
-
-| module          | inhoud |
-|-----------------|--------|
-| `rrandom.py`    | R's toevalsgetallen: Mersenne-Twister met R's `set.seed`-scrambling, `runif`, `rnorm` (inversie, R's `qnorm`), `sample` (rejection sampling van R >= 3.6) |
-| `rstream.py`    | R's toevalsreeks opgesplitst per station: speelt de trekkingen van een R-run na en bewaart de positie in de reeks per station en stap, zodat stations in elke volgorde of selectie kunnen worden doorgerekend |
-| `rutils.py`     | R-semantiek: `approx`, `quantile` (type 7), `signif`, `sum/mean/sd` (sommatie in long double), `loess` (scikit-misc = de netlib-code van R), `%*%`, opmaak van `write.csv` |
-| `gw.py`         | `FitGW_iHilli`, `qGWdisp`, `h` (EVTools), `esextr`, `collect`, `assigncat`, `taildir` |
-| `evtools.py`    | `EI`, `Wfit`, `tau2upot`, `tau2u10`, `correctfrequencies`, `eimdl` |
-| `analysis.py`   | de rekenchunks (fits, bootstraps, afvlakking, combinatie voor de overige stations) |
-| `production.py` | Weibull-herfit en tabellen met conditionele kansen (22,5 en 30 graden, omni) |
-| `preprocessing.py` | voorbewerking van de SEAS5/DCSM-5-modeldata (`readmixed.R`, `concat_multi_ex.R`, `concat_wind.R`) |
-| `io/`           | inleesroutines voor KNMI-winddata, getijmeetstations, Texel Noordzee-data, SEAS5(-DCSM5)-bestanden, een minimale `.RData`-lezer (`rdata.py`), netCDF (`netcdf.py`) |
-| `settings.py`   | constanten, richtingsklassen (statistiek: noord = 0; productie: noord = 360), stationstabellen |
-| `plotting.py`   | optionele figuren |
-
-Benodigd: numpy, pandas, scipy, pyreadr, netCDF4, scikit-misc, tqdm, matplotlib (en ipykernel om de notebooks te draaien); deze zitten allemaal in de pixi-omgeving.
-
+  
 ## Contact
 
-Voor vragen over dit package: neem contact op met P. Kindermann (`P.Kindermann@hkv.nl`).
+For questions about this package, please contact Rijkswaterstaat via [IPLO](https://iplo.nl/stel-vraag/). 
