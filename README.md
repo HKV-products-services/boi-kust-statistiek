@@ -32,7 +32,7 @@ The environment is managed with [Pixi](https://pixi.prefix.dev/latest/). Pixi is
 ```powershell
 iwr -useb https://pixi.sh/install.ps1 | iex
 ```
-(Windows)
+(Windows), or:
 ```bash
 curl -fsSL https://pixi.sh/install.sh | bash
 ```
@@ -128,19 +128,19 @@ concat_multi("collocated", stations=["vlissing"], out_path="data")
 
 ## Package `kuststatistiek`
 
-| module          | inhoud |
+| module          | contents |
 |-----------------|--------|
-| `rrandom.py`    | R's toevalsgetallen: Mersenne-Twister met R's `set.seed`-scrambling, `runif`, `rnorm` (inversie, R's `qnorm`), `sample` (rejection sampling van R >= 3.6) |
-| `rstream.py`    | R's toevalsreeks opgesplitst per station: speelt de trekkingen van een R-run na en bewaart de positie in de reeks per station en stap, zodat stations in elke volgorde of selectie kunnen worden doorgerekend |
-| `rutils.py`     | R-semantiek: `approx`, `quantile` (type 7), `signif`, `sum/mean/sd` (sommatie in long double), `loess` (scikit-misc = de netlib-code van R), `%*%`, opmaak van `write.csv` |
+| `rrandom.py`    | R's random numbers: Mersenne Twister with R's `set.seed` scrambling, `runif`, `rnorm` (inversion, R's `qnorm`), `sample` (rejection sampling of R >= 3.6) |
+| `rstream.py`    | R's random stream split per station: replays the draws of an R run and stores the position in the stream per station and step, so that stations can be computed in any order or selection |
+| `rutils.py`     | R semantics: `approx`, `quantile` (type 7), `signif`, `sum/mean/sd` (summation in long double), `loess` (scikit-misc = R's netlib code), `%*%`, formatting of `write.csv` |
 | `gw.py`         | `FitGW_iHilli`, `qGWdisp`, `h` (EVTools), `esextr`, `collect`, `assigncat`, `taildir` |
 | `evtools.py`    | `EI`, `Wfit`, `tau2upot`, `tau2u10`, `correctfrequencies`, `eimdl` |
-| `analysis.py`   | de rekenchunks (fits, bootstraps, afvlakking, combinatie voor de overige stations) |
-| `production.py` | Weibull-herfit en tabellen met conditionele kansen (22,5 en 30 graden, omni) |
-| `preprocessing.py` | voorbewerking van de SEAS5/DCSM-5-modeldata (`readmixed.R`, `concat_multi_ex.R`, `concat_wind.R`) |
-| `io/`           | inleesroutines voor KNMI-winddata, getijmeetstations, Texel Noordzee-data, SEAS5(-DCSM5)-bestanden, een minimale `.RData`-lezer (`rdata.py`), netCDF (`netcdf.py`) |
-| `settings.py`   | constanten, richtingsklassen (statistiek: noord = 0; productie: noord = 360), stationstabellen |
-| `plotting.py`   | optionele figuren |
+| `analysis.py`   | the computation chunks (fits, bootstraps, smoothing, combination for the other stations) |
+| `production.py` | Weibull refit and tables of conditional probabilities (22.5 and 30 degrees, omni) |
+| `preprocessing.py` | preprocessing of the SEAS5/DCSM-5 model data (`readmixed.R`, `concat_multi_ex.R`, `concat_wind.R`) |
+| `io/`           | read routines for KNMI wind data, tide gauge stations, Texel North Sea data, SEAS5(-DCSM5) files, a minimal `.RData` reader (`rdata.py`), netCDF (`netcdf.py`) |
+| `settings.py`   | constants, direction classes (statistics: north = 0; production: north = 360), station tables |
+| `plotting.py`   | optional figures |
 
 Required: numpy, pandas, scipy, pyreadr, netCDF4, scikit-misc, tqdm, matplotlib (and ipykernel to run the notebooks); these are all included in the pixi environment.
 
@@ -151,22 +151,25 @@ Required: numpy, pandas, scipy, pyreadr, netCDF4, scikit-misc, tqdm, matplotlib 
   
 ## Addendum of Code review report
 
-Correcties van de bevindingen uit de code review (standaard aan; `discard_first_month=False` geeft het gedrag
-van de R-scripts):
+Corrections with respect to the [findings of the code review](https://open.rijkswaterstaat.nl/@301554/bevindingen-code-review-controle-nieuwe/), as reported in April, 2026 
 
-- **Eerste maand (inspeelperiode) van elke run.** In `selection_stress_wind_tide.txt` hebben 6 runs (ensemble 00
+:
+
+- **Preprocessing of the SEAS5/DCSM5 model data**
+  - *Eerste maand (inspeelperiode) van elke run.* In `selection_stress_wind_tide.txt` hebben 6 runs (ensemble 00
   van 198101 t/m 198106) `tstart = 1`, waardoor hun eerste maand in `<station>_multi_int` terechtkomt; daarnaast
   beginnen 500 februari-runs in schrikkeljaren op 29 februari. `read_mixed` gooit daarom alles weg vóór de eerste
   dag van de maand na de start van de run (naast `tstart`/`tend`). De geleverde `*_multi_int.RData` bevatten deze
-  data nog; dit is pas opgelost als de bestanden opnieuw worden aangemaakt.
-- **`concat_wind` kan de SEAS5-netCDF-bestanden lezen.** `concat_wind.R` laadt halfjaarbestanden die KNMI uit de
+  data nog; dit is pas opgelost als de bestanden opnieuw worden aangemaakt. (standaard aan; `discard_first_month=False` geeft het gedrag
+   van de R-scripts)
+   - *`concat_wind` kan de SEAS5-netCDF-bestanden lezen.* `concat_wind.R` laadt halfjaarbestanden die KNMI uit de
   SEAS5-bestanden heeft gemaakt (niet geleverd) en geeft een error op de `.nc`-bestanden zelf. `concat_wind` leest
   de `.nc`-bestanden (`seasonal_system5.<datum>.<ensemble>.nc`, eventueel in submappen met `recursive=True`)
   direct: wind en windschuifspanning van het dichtstbijzijnde roosterpunt, maanden 2 t/m 7 van elke run (dezelfde
   periode als de waterstanden). Halfjaarbestanden (`.RData`) worden zoals in R gebruikt; dan is station j kolom j,
   en gebruikt `concat_wind.R` uit het archief de stationslijst met `harlinge`, terwijl de geleverde data
   `westters_wind.RData` bevat. Bij de `.nc`-bestanden kan elke stationslijst (bijv. `WIND_STATIONS`).
-- **Texel Noordzee** (`SEAS5_hwloc_230.RData`) is niet met `readmixed.R` gemaakt en het script ontbreekt; dit kan
+   - *Texel Noordzee* (`SEAS5_hwloc_230.RData`) is niet met `readmixed.R` gemaakt en het script ontbreekt; dit kan
   niet worden gereconstrueerd. `read_mixed` kan wel extra stations verwerken (`stations`, `lat`, `lon`) als de
   variabelenaam in de DCSM-5-bestanden bekend is.
   
