@@ -85,7 +85,7 @@ random stream where R starts drawing for that station (`kuststatistiek/rstream.p
 To get the same results as an R run, `nb` and `r_stations` must be equal to those of that R run.
 Each cell that draws random numbers starts with its own `set.seed` or with its own copy of the stored position
 in the stream, so that each cell can be re-run (e.g. after an interruption) without the random numbers changing.
-Notebooks 2 and 6 skip stations whose results are not yet available. The dependence tables (notebook 7) have one 
+Notebooks 2 and 6 skip stations whose results are not yet available. The dependence tables (notebook 7) have one
 row per station, in the order of `stations`.
 
 The default values of `input_path`, `output_path`, `nb` and `r_stations` are in `src/kuststatistiek/settings.py`
@@ -96,7 +96,7 @@ R call `save()`); CSV tables have the R names and the same text format as R's `w
 
 ## Preprocessing of the SEAS5/DCSM5 model data
 
-The input files `<station>_multi_int.RData` and `<station>_wind.RData` were made by KNMI with the 
+The input files `<station>_multi_int.RData` and `<station>_wind.RData` were made by KNMI with the
 R-scripts `readmixed.R`, `concat_multi_ex.R` and `concat_wind.R` (in the KNMI-archive, next to `data`). These
 scripts have been ported to `kuststatistiek.preprocessing`:
 
@@ -147,11 +147,11 @@ Required: numpy, pandas, scipy, pyreadr, netCDF4, scikit-misc, tqdm, matplotlib 
 ## References
 
 - For details of the underlying methods and data, we refer to the KNMI-report (in Dutch) [Een nieuwe statistische analyse van extreme zeewaterstand en wind op zee op basis van meetgegevens en modeldata](https://www.knmi.nl/research/publications/een-nieuwe-statistische-analyse-van-extreme-zeewaterstand-en-wind-op-zee-op-basis-van-meetgegevens-en-modeldata)
-- For details of the translation of the methods into code in Python and R and details of the code review, we refer to the HKV-report (in Dutch) [Bevindingen code review : Controle van de nieuwe wind- en zeewaterstandstatistiek](https://open.rijkswaterstaat.nl/@301554/bevindingen-code-review-controle-nieuwe/) 
-  
+- For details of the translation of the methods into code in Python and R and details of the code review, we refer to the HKV-report (in Dutch) [Bevindingen code review : Controle van de nieuwe wind- en zeewaterstandstatistiek](https://open.rijkswaterstaat.nl/@301554/bevindingen-code-review-controle-nieuwe/)
+
 ## Addendum of Code review report
 
-Corrections with respect to the [findings of the code review](https://open.rijkswaterstaat.nl/@301554/bevindingen-code-review-controle-nieuwe/), as reported in April, 2026 
+Corrections with respect to the [findings of the code review](https://open.rijkswaterstaat.nl/@301554/bevindingen-code-review-controle-nieuwe/), as reported in April, 2026
 
 :
 
@@ -172,7 +172,7 @@ Corrections with respect to the [findings of the code review](https://open.rijks
    - *Texel Noordzee* (`SEAS5_hwloc_230.RData`) is niet met `readmixed.R` gemaakt en het script ontbreekt; dit kan
   niet worden gereconstrueerd. `read_mixed` kan wel extra stations verwerken (`stations`, `lat`, `lon`) als de
   variabelenaam in de DCSM-5-bestanden bekend is.
-  
+
 ## Contact
 
-For questions about this package, please contact Rijkswaterstaat via [IPLO](https://iplo.nl/stel-vraag/). 
+For questions about this package, please contact Rijkswaterstaat via [IPLO](https://iplo.nl/stel-vraag/).

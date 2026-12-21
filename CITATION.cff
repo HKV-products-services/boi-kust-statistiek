@@ -19,9 +19,9 @@ abstract: >-
   sea water level statistics for the BOI, made by HKV commissioned by
   Rijkswaterstaat. Reproduces the R results exactly, including bootstrap samples.
 repository-code: "https://github.com/HKV-products-services/boi-kust-statistiek"
-license: GPL-3.0-or-later          
-version: "1.0.0"      
-date-released: "2026-12-21"   
+license: GPL-3.0-or-later
+version: "1.0.0"
+date-released: "2026-12-21"
 keywords:
   - BOI
   - extreme value statistics
@@ -31,7 +31,7 @@ keywords:
   - KNMI
 references:
   - type: report
-    title: "Een nieuwe statistische analyse van extreme zeewaterstand en wind op zee op basis van meetgegevens en modeldata"  
+    title: "Een nieuwe statistische analyse van extreme zeewaterstand en wind op zee op basis van meetgegevens en modeldata"
     authors:
       - family-names: de Valk
         given-names: C.
@@ -40,4 +40,4 @@ references:
     institution:
       name: "KNMI"
     year: 2026
-    url: "https://www.knmi.nl/research/publications/een-nieuwe-statistische-analyse-van-extreme-zeewaterstand-en-wind-op-zee-op-basis-van-meetgegevens-en-modeldata"   
+    url: "https://www.knmi.nl/research/publications/een-nieuwe-statistische-analyse-van-extreme-zeewaterstand-en-wind-op-zee-op-basis-van-meetgegevens-en-modeldata"
